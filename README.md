@@ -47,7 +47,7 @@ Er is geen installatie nodig. Download het HTML bestand. Dubbelklik of open het 
 Dit is een zelfgemaakte APP. Welke niet te vinden is in de Google Play Store. Na het downloaden van de .APK bestand kun je deze met behulp van een data usb kabel naar de smartphone/tablet kopieren. 
 > [!IMPORTANT]
 > Het kan nodig zijn om in de Andriod setting een aanpassing te maken. Als dit nodig is, zal de smartphone/tablet dit zelf aangeven.
-Hierna kun de APP installeren
+Hierna kan de APP geïnstalleerd worden
 
 ### Andriod instelling
 * stap 1: Ga naar je instellingen van Andriod
