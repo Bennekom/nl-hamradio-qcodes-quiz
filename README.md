@@ -3,10 +3,10 @@ Nederlandse oefen quiz die gebruikt kan worden om de Q-Codes van HAM Radio te le
 
 Het is onderverdeel in twee vragenbanken. 
 > [!TIP]
-> De beperkte lijst, die voldoende is voor het Nederlandse examen. 
+> De beperkte lijst, die voldoende is voor het Nederlandse examen
 
 > [!NOTE]
-> De uitgebreide lijst bevat aanvullende Q-codes die soms ook gebruikt.
+> De uitgebreide lijst bevat aanvullende Q-codes die soms ook worden gebruikt
 
 
 ## Startscherm in de uitgebreide vragenlijst 
