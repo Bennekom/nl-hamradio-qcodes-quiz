@@ -16,3 +16,16 @@ Het is onderverdeel in twee vragenbanken. De beperkte lijst, die voldoende is vo
 ## Beschrijving
 Binnen de beperkte vragenlijst zijn de meest gebruikte Q-codes opgenomen. Dit is ook dezelfde lijst Q-Codes die ook in het Nederlandse examen voor de HAM licenties Novice en Full worden gebruikt.
 Als je verdere gebruikte Q-codes wilt leren, kun je de uitgebreide vragenset gebruiken.
+
+## Downloads
+Voor gebruik op een desktop kan worden volstaan met de html bestand lokaal te gebruiken. Hiervoor dien je eerst het bestand te downloaden. Waarna je volledig offline kunt oefenen met de Q-Codes.
+
+Er is ook een .APK bestand. Deze kune je op een smartphone of tablet plaatsen. Bij gebruik op een smartphone zal de layout als eenmaal de quiz is opgestart worden aangepast. Dit is gedaan omdat een smartphone een kleinere resolutie heeft in vergelijking tot een desktop. Zo is ervoor gezorgt dat alles zichtbaar is op het scherm.
+
+## Installatie instuctie voor Andriod
+Dit is een zelfgemaakte APP. Welke niet te vinden is in de Google Play Store. Na het downloaden van de .APK bestand kun je deze met behulp van een data usb kabel naar de smartphone kopieren. Vervolgens kan het nodig zijn om in de Andriod setting een aanpassing te maken. Als dit nodig is, zal de smartphone/tablet dit zelf aangeven. Waarna je de APP kunt installeren.
+
+### Andriod instelling
+* stap 1: Ga naar je instellingen van Andriod
+* stap 2: Ga naar "security and privacy"
+* stap 3: Disable "Auto Blocker"   <== Deze wordt automatisch na 30 sec weer op Enable gezet
