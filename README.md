@@ -6,7 +6,7 @@ Het is onderverdeel in twee vragenbanken.
 > De beperkte lijst, die voldoende is voor het Nederlandse examen. 
 
 > [!NOTE]
-> Er is ook nog de uitgebreide lijst. Hierin zijn aanvullende Q-codes die soms ook gebruikt worden in binnen HAMRADIO.
+> De uitgebreide lijst bevat aanvullende Q-codes die soms ook gebruikt.
 
 
 ## Startscherm in de uitgebreide vragenlijst 
