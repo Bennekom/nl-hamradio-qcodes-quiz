@@ -13,6 +13,8 @@ Het is onderverdeel in twee vragenbanken. De beperkte lijst, die voldoende is vo
 ## Statestieken
 ![Statestieken](screenshots/shot3.png)
 
+![Statestieken](screenshots/shot5.png)
+
 ## Beschrijving
 Binnen de beperkte vragenlijst zijn de meest gebruikte Q-codes opgenomen. Dit is ook dezelfde lijst Q-Codes die ook in het Nederlandse examen voor de HAM licenties Novice en Full worden gebruikt.
 Als je verdere gebruikte Q-codes wilt leren, kun je de uitgebreide vragenset gebruiken.
