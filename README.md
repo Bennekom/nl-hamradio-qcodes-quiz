@@ -2,11 +2,11 @@
 Nederlandse oefen quiz die gebruikt kan worden om de Q-Codes van HAM Radio te leren.
 
 Het is onderverdeel in twee vragenbanken. 
-[!TIP]
-De beperkte lijst, die voldoende is voor het Nederlandse examen. 
+> [!TIP]
+> De beperkte lijst, die voldoende is voor het Nederlandse examen. 
 
-[!NOTE]
-Er is ook nog de uitgebreide lijst. Hierin zijn aanvullende Q-codes die soms ook gebruikt worden in binnen HAMRADIO.
+> [!NOTE]
+> Er is ook nog de uitgebreide lijst. Hierin zijn aanvullende Q-codes die soms ook gebruikt worden in binnen HAMRADIO.
 
 
 ## Startscherm in de uitgebreide vragenlijst 
