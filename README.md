@@ -28,7 +28,7 @@ Dit zorgt ervoor dat er bij de beperkte vragenbank, wat 17 unieke Q-Codes heeft 
 ## Downloads
 Voor gebruik op een desktop kan worden volstaan met de html bestand lokaal te gebruiken. Hiervoor dien je eerst het bestand te downloaden. Waarna je volledig offline kunt oefenen met de Q-Codes.
 
-Er is ook een .APK bestand. Deze kune je op een smartphone of tablet plaatsen. Bij gebruik op een smartphone zal de layout als eenmaal de quiz is opgestart worden aangepast. Dit is gedaan omdat een smartphone een kleinere resolutie heeft in vergelijking tot een desktop. Zo is ervoor gezorgt dat alles zichtbaar is op het scherm.
+Er is ook een .APK bestand. Deze kun je op een smartphone of tablet plaatsen. Bij gebruik op een smartphone zal de layout als eenmaal de quiz is opgestart worden aangepast. Dit is gedaan omdat een smartphone een kleinere resolutie heeft in vergelijking tot een desktop. Zo is ervoor gezorgt dat alles zichtbaar is op het scherm.
 
 ## Installatie instuctie voor Andriod
 Dit is een zelfgemaakte APP. Welke niet te vinden is in de Google Play Store. Na het downloaden van de .APK bestand kun je deze met behulp van een data usb kabel naar de smartphone/tablet kopieren. Vervolgens kan het nodig zijn om in de Andriod setting een aanpassing te maken. Als dit nodig is, zal de smartphone/tablet dit zelf aangeven. Waarna je de APP kunt installeren.
