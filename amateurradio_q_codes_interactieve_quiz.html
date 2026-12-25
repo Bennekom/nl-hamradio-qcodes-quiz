@@ -1,0 +1,4520 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Q-Codes Quiz" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="qcodes_app_icon.svg" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="qcodes_app_icon.svg" />
+  <link id="manifestLink" rel="manifest" href="#" />
+  <title>Amateurradio Q-codes Quiz (Eindeloos &amp; tot 11.750 vragen)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-2: #020617;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    .install-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .install-banner.show { display: flex; }
+
+    .install-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .install-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex: 0 0 38px;
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg), var(--bg-2));
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top, 14px) max(12px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 100%;
+      min-height: calc(100dvh - 38px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .pill.list { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    .pill.ok { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+    .pill.bad { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 0;
+    }
+
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mode-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-right: 4px;
+      font-weight: 600;
+    }
+
+    .chip-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .chip-btn.delta-btn {
+      border-color: rgba(129, 140, 248, 0.65);
+      color: #c7d2fe;
+      background: rgba(129, 140, 248, 0.12);
+    }
+
+    .chip-btn.delta-btn.active {
+      background: rgba(129, 140, 248, 0.28);
+      border-color: var(--accent-2);
+      color: #ffffff;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mobile-sound-btn {
+      display: none;
+    }
+
+    .options-menu {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .options-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 245px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55);
+      z-index: 40;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .options-dropdown.open {
+      display: flex;
+    }
+
+    .options-item {
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .options-item:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .options-item.active {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .options-item[hidden] {
+      display: none !important;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #041220;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn.danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+    }
+
+    .btn.start-full {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      letter-spacing: 0.01em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(16px, 2.4vw, 32px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hint-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-btn {
+      background: var(--card-2);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .hint-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .hint-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .q-tag {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(125, 211, 252, 0.7);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .question {
+      font-size: clamp(1.15rem, 2.5vw, 1.48rem);
+      line-height: 1.42;
+      margin: 0 0 20px;
+      font-weight: 700;
+    }
+
+    .code-hero {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      background: var(--card-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(8px, 1.4vw, 16px);
+      width: 100%;
+      flex: 1 1 auto;
+      align-content: stretch;
+    }
+
+    @media (min-width: 900px) {
+      body { padding: 18px 24px 24px; }
+      .app { min-height: calc(100dvh - 42px); }
+      .options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(110px, 1fr);
+      }
+      .option-btn { height: 100%; }
+    }
+
+    @media (max-width: 639px) {
+      body { padding: 10px 10px 18px; }
+      .app { min-height: auto; gap: 8px; }
+      .card {
+        flex: 0 0 auto;
+        justify-content: flex-start;
+        padding: 14px;
+        border-radius: 14px;
+      }
+      .question { font-size: 1.08rem; margin-bottom: 12px; }
+      .code-hero { font-size: 1.45rem; padding: 4px 12px; margin-bottom: 8px; }
+      .options { flex: 0 0 auto; grid-template-columns: 1fr; gap: 8px; }
+      .option-btn {
+        min-height: 52px;
+        height: auto;
+        padding: 10px 12px 10px 44px;
+        font-size: 0.92rem;
+        border-radius: 11px;
+      }
+      .key-badge {
+        top: 7px;
+        left: 7px;
+        width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
+        border-radius: 6px;
+      }
+
+      body.quiz-active {
+        height: 100dvh;
+        min-height: 100dvh;
+        padding: env(safe-area-inset-top, 8px) max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      }
+
+      body.quiz-active .app {
+        min-height: 100%;
+        height: 100%;
+        flex: 1 1 auto;
+        gap: 8px;
+      }
+
+      body.quiz-active .card {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 12px;
+      }
+
+      body.quiz-active .options {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      body.quiz-active .option-btn {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 12px 14px 12px 46px;
+        font-size: 1rem;
+      }
+
+      body.quiz-active header,
+      body.quiz-active .install-banner,
+      body.quiz-active .toolbar .mode-group,
+      body.quiz-active #pickerBtn,
+      body.quiz-active #optionsMenu,
+      body.quiz-active .q-meta,
+      body.quiz-active .muted-note {
+        display: none !important;
+      }
+
+      body.quiz-active .toolbar {
+        background: transparent;
+        border: none;
+        padding: 0;
+        justify-content: space-between;
+      }
+
+      body.quiz-active .toolbar .action-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      body.quiz-active .mobile-sound-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      body.quiz-active .q-top {
+        justify-content: flex-end;
+        margin-bottom: 10px;
+      }
+    }
+
+    .option-btn {
+      position: relative;
+      width: 100%;
+      min-height: clamp(56px, 8.5vw, 112px);
+      text-align: left;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: clamp(11px, 1.4vw, 16px);
+      padding: clamp(12px, 1.8vw, 22px) clamp(14px, 2.2vw, 24px) clamp(12px, 1.8vw, 22px) clamp(46px, 4.6vw, 58px);
+      font-size: clamp(0.92rem, 1.35vw, 1.2rem);
+      line-height: 1.35;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #facc15;
+      background: rgba(250, 204, 21, 0.22);
+      color: #fef9c3;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:hover:not(:disabled) .key-badge {
+      background: #facc15;
+      border-color: #facc15;
+      color: #1e293b;
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    @keyframes revealCorrectFast {
+      0% { border-color: #facc15; background: rgba(250, 204, 21, 0.22); }
+      100% { border-color: var(--ok); background: var(--ok-bg); }
+    }
+
+    @keyframes revealWrong2s3Hz {
+      0% { border-color: #facc15; background: rgba(250, 204, 21, 0.22); }
+      8.33%, 25%, 41.67%, 58.33%, 75%, 91.67% {
+        border-color: var(--bad);
+        background: rgba(239, 68, 68, 0.78);
+      }
+      16.67%, 33.33%, 50%, 66.67%, 83.33%, 100% {
+        border-color: var(--bad);
+        background: var(--bad-bg);
+      }
+    }
+
+    .option-label { flex: 1 1 auto; min-width: 0; }
+
+    .key-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      width: clamp(24px, 2.5vw, 32px);
+      height: clamp(24px, 2.5vw, 32px);
+      border-radius: clamp(6px, 0.8vw, 9px);
+      display: grid;
+      place-items: center;
+      background: rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--muted);
+      font-weight: 900;
+      font-size: clamp(0.78rem, 1.05vw, 0.98rem);
+      line-height: 1;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .key-badge.hue-0 {
+      color: hsl(0, 88%, 64%);
+      background: hsla(0, 88%, 64%, 0.16);
+      border-color: hsla(0, 88%, 64%, 0.55);
+    }
+
+    .key-badge.hue-1 {
+      color: hsl(90, 78%, 54%);
+      background: hsla(90, 78%, 54%, 0.16);
+      border-color: hsla(90, 78%, 54%, 0.55);
+    }
+
+    .key-badge.hue-2 {
+      color: hsl(180, 82%, 52%);
+      background: hsla(180, 82%, 52%, 0.16);
+      border-color: hsla(180, 82%, 52%, 0.55);
+    }
+
+    .key-badge.hue-3 {
+      color: hsl(270, 82%, 70%);
+      background: hsla(270, 82%, 70%, 0.16);
+      border-color: hsla(270, 82%, 70%, 0.55);
+    }
+
+    .option-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      animation: revealCorrectFast 0.5s ease forwards;
+    }
+
+    .option-btn.correct .key-badge {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #052e16;
+      transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      animation: revealWrong2s3Hz 2s linear forwards;
+    }
+
+    .option-btn.wrong .key-badge {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+      transition: background 1s ease, border-color 1s ease, color 1s ease;
+    }
+
+    .feedback-banner {
+      margin-top: 18px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--card-2);
+      overflow: hidden;
+      display: none;
+    }
+
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok { border-color: var(--ok); background: var(--ok-bg); }
+    .feedback-banner.bad { border-color: var(--bad); background: var(--bad-bg); }
+
+    .feedback-content {
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .countdown-track {
+      height: 5px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .countdown-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: left;
+    }
+
+    .feedback-banner.ok .countdown-fill { background: var(--ok); }
+    .feedback-banner.bad .countdown-fill { background: var(--bad); }
+
+    @keyframes shrinkFeedback {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    .countdown-fill.animating-ok { animation: shrinkFeedback 0.5s linear forwards; }
+    .countdown-fill.animating-bad { animation: shrinkFeedback 5s linear forwards; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .stat-box .label { color: var(--muted); font-size: 0.82rem; }
+    .stat-box .val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 700px) { .columns { grid-template-columns: 1fr 1fr; } }
+
+    .rank-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .rank-card h3 { margin: 0 0 12px; font-size: 1rem; }
+    .rank-row { margin-bottom: 10px; }
+    .rank-row:last-child { margin-bottom: 0; }
+
+    .rank-empty {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      padding: 8px 0;
+    }
+
+    .rank-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .bar-bg {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-ok { height: 100%; background: var(--ok); }
+    .bar-bad { height: 100%; background: var(--bad); }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      justify-content: flex-end;
+    }
+
+    .heatmap-section {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .heatmap-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .heatmap-header h3 { margin: 0; font-size: 1rem; }
+
+    .heatmap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      align-items: center;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .heatmap-tile {
+      border-radius: 12px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.1s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .heatmap-tile:hover { transform: translateY(-2px); border-color: #facc15; }
+    .heatmap-tile.is-focused { box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.65); }
+
+    .heatmap-tile.level-none {
+      background: rgba(100, 116, 139, 0.16);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .heatmap-tile.level-poor {
+      background: linear-gradient(155deg, rgba(220, 38, 38, 0.38), rgba(153, 27, 27, 0.22));
+      border-color: rgba(248, 113, 113, 0.72);
+    }
+
+    .heatmap-tile.level-orange {
+      background: linear-gradient(155deg, rgba(249, 115, 22, 0.38), rgba(194, 65, 12, 0.22));
+      border-color: rgba(251, 146, 60, 0.78);
+    }
+
+    .heatmap-tile.level-mid {
+      background: linear-gradient(155deg, rgba(234, 179, 8, 0.36), rgba(161, 98, 7, 0.22));
+      border-color: rgba(250, 204, 21, 0.78);
+    }
+
+    .heatmap-tile.level-lime {
+      background: linear-gradient(155deg, rgba(132, 204, 22, 0.35), rgba(77, 124, 15, 0.22));
+      border-color: rgba(163, 230, 53, 0.78);
+    }
+
+    .heatmap-tile.level-good {
+      background: linear-gradient(155deg, rgba(32, 230, 104, 0.42), rgba(32, 230, 104, 0.2));
+      border-color: rgb(32, 230, 104);
+    }
+
+    .heatmap-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .heatmap-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #f8fafc;
+    }
+
+    .heatmap-pct {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.45);
+    }
+
+    .heatmap-sub { font-size: 0.78rem; color: #e2e8f0; opacity: 0.92; }
+    .heatmap-status { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; }
+    .heatmap-status.warn { color: #fecaca; }
+    .heatmap-status.orange { color: #fed7aa; }
+    .heatmap-status.mid { color: #fef08a; }
+    .heatmap-status.lime { color: #ecfccb; }
+    .heatmap-status.ok { color: #a7f3d0; }
+    .heatmap-status.none { color: var(--muted); }
+
+    .picker-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .picker-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .list-notice {
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+    }
+
+    .code-tile {
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+
+    .code-tile:hover { border-color: #facc15; transform: translateY(-1px); }
+    .code-tile.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
+    .code-tile-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .code-tile-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 900;
+      font-size: 1.02rem;
+      color: #7dd3fc;
+    }
+
+    .code-tile-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .code-tile-badge.has-err {
+      background: var(--bad-bg);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .code-tile-list-tag {
+      align-self: flex-start;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      color: #c7d2fe;
+    }
+
+    .code-tile-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+
+    .picker-warning {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bad-bg);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .picker-warning.show { display: block; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 780px;
+      max-height: min(86dvh, 840px);
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    .modal-dialog.wide {
+      max-width: 920px;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      flex: 0 0 auto;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .modal-subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-close-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex: 0 0 34px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .modal-close-icon:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .qref-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 22px;
+      background: rgba(11, 18, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+
+    .qref-status {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .qref-search-panel {
+      padding: 12px 22px;
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .qref-search-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qref-mode-switch {
+      display: inline-flex;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .qref-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .qref-mode-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.55);
+    }
+
+    .qref-search-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .qref-mobile-triggers,
+    .qref-popup-header,
+    .qref-popup-footer {
+      display: none;
+    }
+
+    .qref-popup-overlay,
+    .qref-popup-card {
+      display: contents;
+    }
+
+    .qref-dial-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 6px 0 2px;
+    }
+
+    .dial-wheel-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(11, 18, 32, 0.92));
+      border: 1px solid rgba(71, 85, 105, 0.75);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .dial-drum {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 58px;
+      user-select: none;
+    }
+
+    .dial-drum.fixed {
+      justify-content: center;
+    }
+
+    .dial-arrow {
+      width: 48px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+
+    .dial-arrow:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+    }
+
+    .dial-arrow:active {
+      transform: scale(0.95);
+    }
+
+    .dial-window {
+      width: 54px;
+      margin: 4px 0;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #020617 0%, #0f172a 50%, #020617 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .dial-slot {
+      width: 100%;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1;
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+    }
+
+    .dial-slot.neighbor {
+      color: rgba(148, 163, 184, 0.48);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .dial-slot.neighbor:hover {
+      color: #bae6fd;
+    }
+
+    .dial-slot.current {
+      color: #e0f2fe;
+      font-size: 1.35rem;
+      font-weight: 900;
+      background: rgba(56, 189, 248, 0.14);
+      border-top: 1px solid rgba(56, 189, 248, 0.28);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 7px 0;
+    }
+
+    .dial-slot.fixed-q {
+      color: #7dd3fc;
+      font-size: 1.6rem;
+      font-weight: 900;
+      padding: 20px 0;
+    }
+
+    .dial-caption {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .dial-readout {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 130px;
+    }
+
+    .dial-current-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #7dd3fc;
+      background: var(--card-2);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+      padding: 5px 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .qref-text-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .qref-text-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: #0b1220;
+      color: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .qref-text-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .qref-text-input::placeholder {
+      color: #64748b;
+    }
+
+    .qref-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      background: rgba(11, 18, 32, 0.55);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .qref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .qref-card {
+      background: rgba(11, 18, 32, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .qref-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .qref-card.is-extra {
+      border-color: rgba(129, 140, 248, 0.42);
+      background: linear-gradient(160deg, rgba(11, 18, 32, 0.92), rgba(49, 46, 129, 0.14));
+    }
+
+    .qref-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+    }
+
+    .qref-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+    }
+
+    .qref-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .qref-group-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .qref-short {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+
+    .qref-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #182230;
+      line-height: 1.45;
+      background: #e8eef5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .qref-detail strong {
+      color: #0b4a6f;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      line-height: 1.55;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(56, 189, 248, 0.55) rgba(15, 23, 42, 0.5);
+    }
+
+    .modal-body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .modal-body::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .modal-body::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.55);
+      border-radius: 999px;
+    }
+
+    .help-section {
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+    }
+
+    .help-section h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .help-section p {
+      margin: 0 0 8px;
+      color: #cbd5e1;
+    }
+
+    .help-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .help-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #e2e8f0;
+    }
+
+    .help-list li strong {
+      color: #ffffff;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .help-item {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.87rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .help-item strong {
+      color: #f8fafc;
+    }
+
+    .help-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 12px;
+      align-items: center;
+    }
+
+    .help-option-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 12px 7px 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .help-key-chip {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      border: 1px solid transparent;
+    }
+
+    .help-key-chip.hue-0 { color: hsl(0, 88%, 64%); background: hsla(0, 88%, 64%, 0.16); border-color: hsla(0, 88%, 64%, 0.55); }
+    .help-key-chip.hue-1 { color: hsl(90, 78%, 54%); background: hsla(90, 78%, 54%, 0.16); border-color: hsla(90, 78%, 54%, 0.55); }
+    .help-key-chip.hue-2 { color: hsl(180, 82%, 52%); background: hsla(180, 82%, 52%, 0.16); border-color: hsla(180, 82%, 52%, 0.55); }
+    .help-key-chip.hue-3 { color: hsl(270, 82%, 70%); background: hsla(270, 82%, 70%, 0.16); border-color: hsla(270, 82%, 70%, 0.55); }
+
+    .help-feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin: 10px 0 8px;
+    }
+
+    .help-feedback-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .help-feedback-card.ok {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .help-feedback-card.bad {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+    }
+
+    .help-feedback-card-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .help-feedback-bar {
+      height: 5px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .help-feedback-bar > span {
+      display: block;
+      height: 100%;
+    }
+
+    .help-feedback-card.ok .help-feedback-bar > span {
+      width: 78%;
+      background: var(--ok);
+    }
+
+    .help-feedback-card.bad .help-feedback-bar > span {
+      width: 35%;
+      background: var(--bad);
+    }
+
+    .help-pill-demo {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .help-pill-demo.ok { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+    .help-pill-demo.bad { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .help-pill-demo.accent { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; background: rgba(56, 189, 248, 0.14); }
+    .help-pill-demo.purple { border-color: rgba(129, 140, 248, 0.6); color: #c7d2fe; background: rgba(129, 140, 248, 0.16); }
+    .help-pill-demo.danger { border-color: rgba(239, 68, 68, 0.55); color: #fecaca; background: rgba(239, 68, 68, 0.18); }
+
+    .help-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .help-btn-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.42);
+      border: 1px solid rgba(51, 65, 85, 0.72);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+    }
+
+    .help-btn-tag {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .help-btn-tag.accent {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #7dd3fc;
+    }
+
+    .help-btn-tag.purple {
+      background: rgba(129, 140, 248, 0.18);
+      border-color: rgba(129, 140, 248, 0.65);
+      color: #c7d2fe;
+    }
+
+    .help-btn-tag.danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+    }
+
+    .help-heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 9px;
+      margin: 8px 0 12px;
+    }
+
+    .help-heatmap-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      font-size: 0.84rem;
+    }
+
+    .help-color-block {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex: 0 0 28px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .help-color-block.none { background: rgba(100, 116, 139, 0.5); border-color: rgba(148, 163, 184, 0.55); }
+    .help-color-block.poor { background: rgba(220, 38, 38, 0.82); border-color: rgba(248, 113, 113, 0.85); }
+    .help-color-block.orange { background: rgba(249, 115, 22, 0.82); border-color: rgba(251, 146, 60, 0.85); }
+    .help-color-block.mid { background: rgba(234, 179, 8, 0.85); border-color: rgba(250, 204, 21, 0.9); }
+    .help-color-block.lime { background: rgba(132, 204, 22, 0.85); border-color: rgba(163, 230, 53, 0.9); }
+    .help-color-block.good { background: rgb(32, 230, 104); border-color: rgb(32, 230, 104); box-shadow: 0 0 12px rgba(32, 230, 104, 0.45); }
+
+    .help-heatmap-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.28;
+    }
+
+    .help-heatmap-meta strong {
+      font-size: 0.85rem;
+      color: #f8fafc;
+    }
+
+    .help-heatmap-meta span {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    .help-device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .help-device-card {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.87rem;
+    }
+
+    .help-device-title {
+      font-weight: 800;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+    }
+
+    .kbd-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      background: #020617;
+      border: 1px solid #475569;
+      color: #7dd3fc;
+    }
+
+    .help-kbd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .help-kbd-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(71, 85, 105, 0.75);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .help-kbd-pair .help-key-chip {
+      width: 24px;
+      height: 24px;
+      font-size: 0.8rem;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 639px) {
+      .help-btn-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .qref-grid {
+        grid-template-columns: 1fr;
+      }
+      .dial-readout {
+        align-items: center;
+        min-width: auto;
+      }
+
+      .qref-search-panel {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+
+      .qref-mode-switch {
+        display: none;
+      }
+
+      .qref-mobile-triggers {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .qref-mobile-trigger {
+        flex: 1 1 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--card-2);
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .qref-mobile-trigger.active {
+        border-color: var(--accent);
+        background: rgba(56, 189, 248, 0.16);
+        color: #e0f2fe;
+      }
+
+      .qref-search-head {
+        justify-content: space-between;
+      }
+
+      .qref-search-meta {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 0.78rem;
+      }
+
+      .qref-mobile-active-filter {
+        color: #7dd3fc;
+        font-weight: 700;
+      }
+
+      .qref-popup-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.82);
+        backdrop-filter: blur(5px);
+        z-index: 150;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .qref-popup-overlay.mobile-open {
+        display: flex;
+      }
+
+      .qref-popup-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        max-width: 380px;
+        background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+        border: 1px solid rgba(125, 211, 252, 0.45);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+        animation: modalIn 0.16s ease-out;
+      }
+
+      .qref-popup-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .qref-popup-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .qref-popup-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .qref-popup-match {
+        font-size: 0.82rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="install-banner" id="installBanner" role="region" aria-label="Android app installeren">
+      <div class="install-brand">
+        <img id="installBannerIcon" src="qcodes_app_icon.svg" alt="Q-Codes App icoon" />
+        <div>
+          <strong>Installeer Q-Codes Quiz op Android</strong>
+          <div class="subtitle" style="margin-top: 1px;">Volledig scherm, snelle start en offline vragenbank.</div>
+        </div>
+      </div>
+      <div class="action-group">
+        <button class="btn" type="button" id="installAppBtn">Installeer</button>
+        <button class="btn secondary" type="button" id="dismissInstallBtn">Later</button>
+      </div>
+    </div>
+    <header>
+      <div>
+        <h1>Amateurradio Q-codes Quiz</h1>
+        <div class="subtitle" id="headerSubtitle">Eindeloze training · Beperkte lijst · 4.250 unieke vragen · 500ms goed / 5s fout &amp; geluid</div>
+      </div>
+      <div class="header-controls">
+        <span class="pill list" id="listPill" title="Alleen weergave — wijzigen via Opties → Lijst">📚 Beperkt</span>
+        <span class="pill" id="totalPill">Totaal: 0</span>
+        <span class="pill ok" id="okPill">Goed: 0</span>
+        <span class="pill bad" id="badPill">Fout: 0</span>
+        <span class="pill" id="savedPill" title="Scores worden automatisch opgeslagen in localStorage">💾 Nog niet opgeslagen</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="mode-group" role="group" aria-label="Vraagrichting">
+        <span class="mode-label">Richting:</span>
+        <button class="chip-btn active" type="button" data-dir="mixed">Afwisselend</button>
+        <button class="chip-btn" type="button" data-dir="code-to-desc">Q-code → Omschrijving</button>
+        <button class="chip-btn" type="button" data-dir="desc-to-code">Omschrijving → Q-code</button>
+      </div>
+      <div class="action-group">
+        <button class="btn secondary mobile-sound-btn" type="button" id="mobileSoundToggle" title="Geluid aan/uit">🔊 Geluid aan</button>
+        <button class="btn secondary" type="button" id="pickerBtn">Codekeuze</button>
+        <div class="options-menu" id="optionsMenu">
+          <button class="btn secondary" type="button" id="optionsBtn" aria-expanded="false" aria-controls="optionsDropdown">Opties ▾</button>
+          <div class="options-dropdown" id="optionsDropdown" role="menu">
+            <button class="options-item" type="button" id="listModeToggle" role="menuitem" title="Wissel tussen Beperkt en Uitgebreid">📚 Lijst: Beperkt</button>
+            <button class="options-item" type="button" id="qcodesRefBtn" role="menuitem" title="Overzicht en uitleg van de Q-codes (alleen buiten de quiz)">📘 Q-codes overzicht</button>
+            <button class="options-item active" type="button" id="soundToggle" role="menuitem" title="Geluid aan/uit">🔊 Geluid aan</button>
+            <button class="options-item" type="button" id="resetScoresBtn" role="menuitem" title="Zet alle opgeslagen scores in localStorage op 0">↺ Scores resetten</button>
+            <button class="options-item" type="button" id="helpBtn" role="menuitem" title="Volledige uitleg over de quiz">❓ Uitleg</button>
+          </div>
+        </div>
+        <button class="btn danger" type="button" id="stopBtn">Stop quiz</button>
+      </div>
+    </div>
+
+    <main class="card" id="mainCard"></main>
+  </div>
+
+  <div class="modal-backdrop" id="qcodesModal" role="dialog" aria-modal="true" aria-labelledby="qcodesModalTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="qcodesModalTitle">📘 Q-codes overzicht &amp; betekenis</h2>
+          <div class="modal-subtitle" id="qcodesModalSubtitle">Overzicht van de Q-codes in de geselecteerde vragenbank</div>
+        </div>
+        <button type="button" class="modal-close-icon" id="qcodesCloseIcon" aria-label="Sluit overzicht">✕</button>
+      </div>
+      <div class="qref-toolbar">
+        <div class="qref-status" id="qcodesRefStatus"></div>
+        <button type="button" class="chip-btn" id="qcodesShowAllToggle">Toon volledige lijst (47)</button>
+      </div>
+      <div class="qref-search-panel">
+        <div class="qref-search-head">
+          <div class="qref-mode-switch" role="group" aria-label="Zoekmodus">
+            <button type="button" class="qref-mode-btn active" id="qrefModeDialBtn">🎛️ Q-code draaischijf</button>
+            <button type="button" class="qref-mode-btn" id="qrefModeTextBtn">🔎 Zoek op tekst</button>
+          </div>
+          <div class="qref-mobile-triggers" role="group" aria-label="Zoekfilters openen">
+            <button type="button" class="qref-mobile-trigger active" id="qrefMobileDialBtn">🎛️ Draaischijf</button>
+            <button type="button" class="qref-mobile-trigger" id="qrefMobileTextBtn">🔎 Tekstfilter</button>
+          </div>
+          <div class="qref-search-meta">
+            <span class="qref-mobile-active-filter" id="qrefMobileActiveFilter"></span>
+            <span id="qrefMatchCount"></span>
+          </div>
+        </div>
+
+        <div class="qref-popup-overlay" id="qrefPopupOverlay">
+          <div class="qref-popup-card" role="dialog" aria-modal="true" aria-labelledby="qrefPopupTitle">
+            <div class="qref-popup-header">
+              <h3 class="qref-popup-title" id="qrefPopupTitle">🎛️ Q-code draaischijf</h3>
+              <button type="button" class="modal-close-icon" id="qrefPopupCloseIcon" aria-label="Sluit zoekfilter">✕</button>
+            </div>
+
+            <div class="qref-dial-area" id="qrefDialArea">
+              <div class="dial-wheel-group" aria-label="Q-code draaischijf">
+                <div class="dial-drum fixed" aria-label="Vaste eerste letter Q">
+                  <div class="dial-window">
+                    <div class="dial-slot fixed-q">Q</div>
+                  </div>
+                  <span class="dial-caption">1e</span>
+                </div>
+
+                <div class="dial-drum" id="dialDrum2" tabindex="0" aria-label="Tweede letter draaischijf">
+                  <button type="button" class="dial-arrow" id="dial2PrevBtn" aria-label="Vorige tweede letter">▲</button>
+                  <div class="dial-window">
+                    <button type="button" class="dial-slot neighbor" id="dial2PrevVal"></button>
+                    <div class="dial-slot current" id="dial2CurrVal">·</div>
+                    <button type="button" class="dial-slot neighbor" id="dial2NextVal"></button>
+                  </div>
+                  <button type="button" class="dial-arrow" id="dial2NextBtn" aria-label="Volgende tweede letter">▼</button>
+                  <span class="dial-caption">2e</span>
+                </div>
+
+                <div class="dial-drum" id="dialDrum3" tabindex="0" aria-label="Derde letter draaischijf">
+                  <button type="button" class="dial-arrow" id="dial3PrevBtn" aria-label="Vorige derde letter">▲</button>
+                  <div class="dial-window">
+                    <button type="button" class="dial-slot neighbor" id="dial3PrevVal"></button>
+                    <div class="dial-slot current" id="dial3CurrVal">·</div>
+                    <button type="button" class="dial-slot neighbor" id="dial3NextVal"></button>
+                  </div>
+                  <button type="button" class="dial-arrow" id="dial3NextBtn" aria-label="Volgende derde letter">▼</button>
+                  <span class="dial-caption">3e</span>
+                </div>
+              </div>
+
+              <div class="dial-readout">
+                <div class="dial-current-code" id="dialReadoutCode">Q · ·</div>
+                <button type="button" class="chip-btn" id="dialResetBtn">↺ Wis filter</button>
+              </div>
+            </div>
+
+            <div class="qref-text-area" id="qrefTextArea" hidden>
+              <input type="text" class="qref-text-input" id="qrefTextInput" placeholder="Bijv. &quot;De juiste tijd&quot;, &quot;tijd&quot;, &quot;storing&quot; of &quot;vermogen&quot;…" autocomplete="off" />
+              <button type="button" class="chip-btn" id="qrefTextClearBtn">Wis</button>
+            </div>
+
+            <div class="qref-popup-footer">
+              <span class="qref-popup-match" id="qrefPopupMatchCount"></span>
+              <button type="button" class="btn" id="qrefPopupDoneBtn">Toon resultaten</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="qref-grid" id="qcodesRefGrid"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="qcodesCloseBtn">Sluiten</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="helpModalTitle">📖 Uitleg &amp; handleiding · Q-codes Quiz</h2>
+          <div class="modal-subtitle">Volledig overzicht van alle opties, kleuren, knoppen, statusbalken en voorbeelden</div>
+        </div>
+        <button type="button" class="modal-close-icon" id="helpCloseIcon" aria-label="Sluit uitleg">✕</button>
+      </div>
+      <div class="modal-body">
+        <section class="help-section">
+          <h3>🎮 Hoe werkt het quizspel?</h3>
+          <p>
+            Deze quiz is een <strong>eindeloze training</strong> voor amateurradio Q-codes: je kiest tussen <strong>Beperkt</strong> (<strong>17 codes</strong> × 250 = <strong>4.250 unieke vragen</strong>) en <strong>Uitgebreid</strong> (<strong>47 codes</strong> × 250 = <strong>11.750 unieke vragen</strong>: de 17 basis­codes + 30 extra codes met het label <span class="help-pill-demo purple">uitgebreid</span>). Je speelt door totdat je op <strong>Stop quiz</strong> klikt.
+          </p>
+          <div class="help-badge-row" aria-label="Voorbeeld van de antwoordletters">
+            <span class="help-option-demo"><span class="help-key-chip hue-0">A</span> Optie A / toets <span class="kbd-pill">1</span></span>
+            <span class="help-option-demo"><span class="help-key-chip hue-1">B</span> Optie B / toets <span class="kbd-pill">2</span></span>
+            <span class="help-option-demo"><span class="help-key-chip hue-2">C</span> Optie C / toets <span class="kbd-pill">3</span></span>
+            <span class="help-option-demo"><span class="help-key-chip hue-3">D</span> Optie D / toets <span class="kbd-pill">4</span></span>
+          </div>
+          <div class="help-feedback-grid">
+            <div class="help-feedback-card ok">
+              <div class="help-feedback-card-body">
+                <strong style="color:#86efac;">🎉 Goed antwoord · 500 ms</strong>
+                <span>De knop kleurt groen, je hoort een kort signaal en na <strong>0,5 seconde</strong> verschijnt direct de volgende vraag.</span>
+              </div>
+              <div class="help-feedback-bar"><span></span></div>
+            </div>
+            <div class="help-feedback-card bad">
+              <div class="help-feedback-card-body">
+                <strong style="color:#fca5a5;">📣 Fout antwoord · 5 seconden</strong>
+                <span>Jouw keuze knippert rood, het juiste antwoord kleurt groen en blijft <strong>5 seconden</strong> zichtbaar met een fluitsignaal.</span>
+              </div>
+              <div class="help-feedback-bar"><span></span></div>
+            </div>
+          </div>
+          <p style="font-size:0.86rem; color:var(--muted);">
+            🔁 <strong>Herhalingsbeveiliging:</strong> een zojuist gestelde Q-code wordt tijdelijk overgeslagen (tot 5 vragen pauze) en een vraagformulering komt pas terug nadat alle 250 varianten van die code zijn gebruikt.
+          </p>
+        </section>
+
+        <section class="help-section">
+          <h3>📊 Statusbalk bovenaan (live updates)</h3>
+          <div class="help-grid">
+            <div class="help-item">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <span class="help-pill-demo accent">📚 Beperkt</span>
+                <span class="help-pill-demo accent">📚 Uitgebreid</span>
+              </div>
+              <span>Alleen weergave van de actieve vragenbank. Wijzigen doe je via <strong>Opties ▾ → Lijst</strong>.</span>
+            </div>
+            <div class="help-item">
+              <span class="help-pill-demo">Totaal: 12</span>
+              <span>Het totaal aantal beantwoorde vragen over al je sessies heen.</span>
+            </div>
+            <div class="help-item">
+              <span class="help-pill-demo ok">Goed: 10</span>
+              <span>Directe teller van alle goede antwoorden (groen).</span>
+            </div>
+            <div class="help-item">
+              <span class="help-pill-demo bad">Fout: 2</span>
+              <span>Directe teller van alle foute antwoorden (rood).</span>
+            </div>
+            <div class="help-item">
+              <span class="help-pill-demo">💾 Opgeslagen · 25-12 15:00</span>
+              <span>Datum en tijd van de laatste automatische opslag in je browser (<em>localStorage</em>). Ook je gekozen lijst en selectie worden bewaard.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="help-section">
+          <h3>🎛️ Alle knoppen &amp; menu-opties</h3>
+          <div class="help-btn-list">
+            <div class="help-btn-row">
+              <span class="help-btn-tag accent">⇄ Richting</span>
+              <span>Kies tussen <strong>Afwisselend</strong>, <strong>Q-code → Omschrijving</strong> (met grote code-badge) of <strong>Omschrijving → Q-code</strong>. Dit kan zowel vooraf als tussentijds tijdens het spelen.</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag">🗂️ Codekeuze</span>
+              <span>Opent het start- en keuzescherm om op elk moment te bepalen welke Q-codes in jouw vragenpool zitten.</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag accent">Start quiz</span>
+              <span>Prominente knop over de volle breedte in <em>Codekeuze</em>. Start direct de training met de geselecteerde codes (minimaal 1 vereist).</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag">📚 Opties ▾ → Lijst</span>
+              <span>Wissel tussen <strong>Beperkt (17 codes)</strong> en <strong>Uitgebreid (47 codes)</strong>. De statusbadge bovenaan en <em>Codekeuze</em> veranderen direct mee.</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag">📘 Opties ▾ → Q-codes overzicht</span>
+              <span>Opent het naslagwerk met kaartjes van de Q-codes uit de gekozen vragenbank (alleen beschikbaar vóór of na de quiz; verborgen tijdens het spelen zodat je niet kunt afkijken).</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag">🔊 Opties ▾ → Geluid</span>
+              <span>Zet het geluidssignaal (goed) en fluitsignaal (fout) aan of uit. Op een smartphone staat deze knop tijdens het spelen ook direct bovenaan.</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag">↺ Opties ▾ → Scores resetten</span>
+              <span>Zet alle opgeslagen scores en statistieken in <em>localStorage</em> terug op 0 en selecteert weer alle Q-codes uit de actieve lijst.</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag">❓ Opties ▾ → Uitleg</span>
+              <span>Opent dit venster met de volledige handleiding. Sluit hem met <strong>Sluiten</strong>, het kruisje <strong>✕</strong>, een klik buiten het venster of <span class="kbd-pill">Esc</span>.</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag accent">💡 Hint</span>
+              <span>Toont of verbergt tijdens een vraag de categorie als geheugensteun (bijv. <em>Storing</em>, <em>Vermogen</em>, <em>Frequentie</em>, <em>CW &amp; seinen</em> of <em>Verkeer</em>).</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag danger">⏹ Stop quiz</span>
+              <span>Pauzeert het spelen en opent direct het resultatenoverzicht met statistieken, heatmap en Top 5-lijsten (op het keuzescherm is deze knop uitgeschakeld).</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="help-section">
+          <h3>🗂️ Vragenpool aanpassen (begin of tussentijds)</h3>
+          <div class="help-btn-list" style="margin-bottom:10px;">
+            <div class="help-btn-row">
+              <span class="help-btn-tag">Alles</span>
+              <span>Handige <strong>toggle-knop</strong>: één keer klikken selecteert alle Q-codes in de actieve lijst, nogmaals klikken deselecteert alles.</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag purple">Delta</span>
+              <span>Verschijnt zodra <strong>Uitgebreid</strong> actief is. Selecteert in één klik uitsluitend de <strong>30 extra codes</strong> (met het label <em>uitgebreid</em>) zodat je gericht het verschil leert.</span>
+            </div>
+            <div class="help-btn-row">
+              <span class="help-btn-tag">Meest fout beantwoorde Q-codes</span>
+              <span>Selecteert automatisch de Q-codes waarop je de meeste fouten hebt gemaakt. Beschikbaar zodra er minstens één fout is geregistreerd.</span>
+            </div>
+          </div>
+          <ul class="help-list">
+            <li><strong>Losse tegels aan/uit:</strong> klik in <em>Codekeuze</em> op een Q-code (bijv. <strong>QSB</strong> of <strong>QSY</strong>) om die toe te voegen of te verwijderen. Op elke tegel zie je het aantal goed/fout en de korte omschrijving.</li>
+            <li><strong>Direct via de Heatmap:</strong> tik na <em>Stop quiz</em> op een heatmap-tegel om de selectie te wisselen, of gebruik <strong>Train onvoldoende codes</strong> voor alle codes onder 70%.</li>
+            <li><strong>Vervolgknoppen na Stop quiz:</strong> kies onderaan voor <strong>Train onvoldoende codes</strong>, <strong>Codekeuze</strong> of <strong>Verder spelen</strong>.</li>
+          </ul>
+        </section>
+
+        <section class="help-section">
+          <h3>📘 Q-codes overzicht (naslagwerk)</h3>
+          <p style="font-size:0.87rem;">
+            Via <strong>Opties ▾ → Q-codes overzicht</strong> bekijk je alle codes op <strong>alfabetische volgorde</strong> met hun korte betekenis, officiële <strong>vraagvorm</strong>, <strong>antwoordvorm</strong> en <strong>categorie</strong> in overzichtelijke kaartjes.
+          </p>
+          <ul class="help-list">
+            <li><strong>Zoeken zonder toetsenbord:</strong> gebruik de <strong>Q-code draaischijf</strong> om de 2e en 3e letter in te stellen en direct te filteren.</li>
+            <li><strong>Zoeken op tekst:</strong> zet de knop om naar <strong>Zoek op tekst</strong> om te zoeken op een woord of korte zin (bijv. <em>"tijd"</em> of <em>"De juiste tijd"</em> → <strong>QTR</strong>).</li>
+            <li><strong>Standaard afgestemd op je vragenbank:</strong> bij <em>Beperkt</em> zie je alleen de 17 basiscodes; bij <em>Uitgebreid</em> zie je alle 47 codes.</li>
+            <li><strong>Schakelknop (alleen bij Beperkt):</strong> klik bovenaan op <strong>Toon volledige lijst (47)</strong> om tijdelijk alle 47 codes te bekijken, en op <strong>Toon geselecteerde lijst (17)</strong> om terug te schakelen.</li>
+            <li><strong>Anti-spiekbeveiliging:</strong> zodra de quiz gestart is, verdwijnt <em>Q-codes overzicht</em> uit het menu en kan het venster niet worden geopend.</li>
+          </ul>
+        </section>
+
+        <section class="help-section">
+          <h3>🌡️ Heatmap-kleuren &amp; Top 5</h3>
+          <p style="font-size:0.87rem;">Elke kleur geeft direct aan hoe goed je een Q-code beheerst (identiek aan de heatmap na <em>Stop quiz</em>):</p>
+          <div class="help-heatmap-grid">
+            <div class="help-heatmap-item">
+              <span class="help-color-block none" aria-hidden="true"></span>
+              <div class="help-heatmap-meta"><strong>Grijs · Geen data</strong><span>Nog niet geoefend</span></div>
+            </div>
+            <div class="help-heatmap-item">
+              <span class="help-color-block poor" aria-hidden="true"></span>
+              <div class="help-heatmap-meta"><strong>Rood · &lt;60%</strong><span>Onvoldoende · extra oefenen</span></div>
+            </div>
+            <div class="help-heatmap-item">
+              <span class="help-color-block orange" aria-hidden="true"></span>
+              <div class="help-heatmap-meta"><strong>Oranje · 60–69%</strong><span>Onvoldoende · focus</span></div>
+            </div>
+            <div class="help-heatmap-item">
+              <span class="help-color-block mid" aria-hidden="true"></span>
+              <div class="help-heatmap-meta"><strong>Geel · 70–84%</strong><span>Redelijk</span></div>
+            </div>
+            <div class="help-heatmap-item">
+              <span class="help-color-block lime" aria-hidden="true"></span>
+              <div class="help-heatmap-meta"><strong>Lichtgroen · 85–95%</strong><span>Goed</span></div>
+            </div>
+            <div class="help-heatmap-item">
+              <span class="help-color-block good" aria-hidden="true"></span>
+              <div class="help-heatmap-meta"><strong>Felgroen · &gt;95%</strong><span>Uitstekend beheerst</span></div>
+            </div>
+          </div>
+          <p style="font-size:0.87rem;">
+            🏆 <strong>Top 5 meest goed / ⚠️ meest fout:</strong> toont codes die minimaal <strong>2×</strong> zijn beantwoord met een voortgangsbalk en het exacte percentage. Als je nog geen fouten hebt gemaakt, verschijnt de melding <em>"Er zijn nog geen fouten gemaakt."</em>.
+          </p>
+        </section>
+
+        <section class="help-section">
+          <h3>💻 Bediening op desktop, 📱 smartphone &amp; app</h3>
+          <div class="help-device-grid">
+            <div class="help-device-card">
+              <div class="help-device-title">🖥️ Desktop &amp; toetsenbord</div>
+              <div>Antwoord met de muis of druk <strong>óf</strong> de letter <strong>óf</strong> het cijfer in (niet beide):</div>
+              <div class="help-kbd-grid">
+                <div class="help-kbd-pair"><span class="help-key-chip hue-0">A</span><span>of</span><span class="kbd-pill">1</span></div>
+                <div class="help-kbd-pair"><span class="help-key-chip hue-1">B</span><span>of</span><span class="kbd-pill">2</span></div>
+                <div class="help-kbd-pair"><span class="help-key-chip hue-2">C</span><span>of</span><span class="kbd-pill">3</span></div>
+                <div class="help-kbd-pair"><span class="help-key-chip hue-3">D</span><span>of</span><span class="kbd-pill">4</span></div>
+              </div>
+              <div style="color:var(--muted); font-size:0.82rem;">Sluit menu's, het overzicht of deze uitleg met <span class="kbd-pill">Esc</span>.</div>
+            </div>
+            <div class="help-device-card">
+              <div class="help-device-title">📱 Smartphone &amp; offline installatie</div>
+              <div>Tijdens het spelen schakelt de quiz automatisch naar een <strong>schermvullende weergave</strong> met grote duimknoppen.</div>
+              <div style="color:var(--muted); font-size:0.82rem;">Bovenaan blijven <strong>🔊 Geluid</strong> en <strong>Stop quiz</strong> altijd direct bereikbaar.</div>
+              <div style="color:var(--muted); font-size:0.82rem;">Op ondersteunde Android-browsers verschijnt bovenaan een banner om de quiz als <strong>offline app</strong> te installeren (<em>Installeer</em> / <em>Later</em>).</div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="helpCloseBtn">Sluiten</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * 1. Q-CODES GEGEVENS & VRAGENBANK
+     * ========================================================================= */
+    const Q_CODES = [
+      { code: "QRA", ask: "Wat is de naam van uw station?", ans: "Mijn naam van mijn station is...", short: "Naam van uw station", group: "Roepen & identiteit", list: "beperkt" },
+      { code: "QRK", ask: "Wat is de neembaarheid (verstaanbaarheid) van mijn signaal?", ans: "De neembaarheid (verstaanbaarheid) is...", short: "Verstaanbaarheid van signaal", group: "Signaal", list: "beperkt" },
+      { code: "QRL", ask: "Bent u bezig?", ans: "Ik ben bezig", short: "Frequentie/station bezet?", group: "Verkeer", list: "beperkt" },
+      { code: "QRM", ask: "Heeft u last van storing? (door mens veroorzaakt)", ans: "Ik heb last van storing", short: "Storing door mens/apparatuur", group: "Storing", list: "beperkt" },
+      { code: "QRN", ask: "Heeft u last van storing? (natuurverschijnselen)", ans: "Ik heb last van storing", short: "Storing door natuur/onweer", group: "Storing", list: "beperkt" },
+      { code: "QRO", ask: "Zal ik het zendvermogen verhogen?", ans: "Verhoog uw zendvermogen", short: "Zendvermogen verhogen", group: "Vermogen", list: "beperkt" },
+      { code: "QRP", ask: "Zal ik mijn zendvermogen verlagen?", ans: "Verlaag uw vermogen", short: "Zendvermogen verlagen", group: "Vermogen", list: "beperkt" },
+      { code: "QRT", ask: "Zal ik stoppen met zenden?", ans: "Stop met zenden", short: "Stoppen met zenden", group: "Vermogen", list: "beperkt" },
+      { code: "QRV", ask: "Bent u beschikbaar?", ans: "Ik ben beschikbaar", short: "Beschikbaar / gereed", group: "Roepen & identiteit", list: "beperkt" },
+      { code: "QRX", ask: "Wanneer roep u mij weer op?", ans: "Ik zal u ... weer oproepen", short: "Wanneer weer oproepen / wachten", group: "Roepen & identiteit", list: "beperkt" },
+      { code: "QRZ", ask: "Door wie word ik geroepen?", ans: "U wordt geroepen door...", short: "Door wie word ik geroepen?", group: "Roepen & identiteit", list: "beperkt" },
+      { code: "QSA", ask: "Wat is de sterkte van mijn signaal?", ans: "De sterkte van uw signaal is...", short: "Sterkte van het signaal", group: "Signaal", list: "beperkt" },
+      { code: "QSB", ask: "Verandert de sterkte van mijn signaal (fading)?", ans: "De sterkte van uw signaal varieert (fading)", short: "Fading / variërende sterkte", group: "Signaal", list: "beperkt" },
+      { code: "QSL", ask: "Kunt u de ontvangst bevestigen?", ans: "Ik bevestig de ontvangst", short: "Ontvangst bevestigen", group: "Verkeer", list: "beperkt" },
+      { code: "QSO", ask: "Kan ik werken met...?", ans: "Ik kan werken met...", short: "Contact / werken met station", group: "Verkeer", list: "beperkt" },
+      { code: "QSY", ask: "Zal ik van frequentie veranderen?", ans: "Verander van frequentie", short: "Van frequentie veranderen", group: "Verkeer", list: "beperkt" },
+      { code: "QTH", ask: "Wat is uw positie?", ans: "Mijn positie is...", short: "Positie / locatie", group: "Locatie", list: "beperkt" },
+
+      { code: "QLE", ask: "Wat is uw verwachte signaal?", ans: "Mijn signaal zal....zijn.", short: "Signaalkwaliteit die verwacht wordt", group: "Signaal", list: "uitgebreid" },
+      { code: "QNI", ask: "Zal ik deelnemen in het gesprek?", ans: "Ik ga deelnemen aan het gesprek.", short: "Deelnemen", group: "Verkeer", list: "uitgebreid" },
+      { code: "QRB", ask: "Wat is de afstand tussen ons?", ans: "De afstand is....", short: "Afstand", group: "Locatie", list: "uitgebreid" },
+      { code: "QRG", ask: "Wat is mijn frequentie?", ans: "Uw frequentie is...", short: "Frequentie", group: "Frequentie", list: "uitgebreid" },
+      { code: "QRH", ask: "Varieert mijn frequentie?", ans: "Uw frequentie varieert.", short: "Frequentie variatie", group: "Frequentie", list: "uitgebreid" },
+      { code: "QRI", ask: "Hoe is mijn toon?", ans: "Uw toon is...", short: "Toon", group: "Signaal", list: "uitgebreid" },
+      { code: "QRJ", ask: "Hoeveel gesprekken wilt u maken?", ans: "Ik wil ....gesprekken maken.", short: "Aantal gesprekken", group: "Verkeer", list: "uitgebreid" },
+      { code: "QRQ", ask: "Zal ik sneller seinen?", ans: "Sein sneller.", short: "Hoge seinsnelheid", group: "CW & seinen", list: "uitgebreid" },
+      { code: "QRS", ask: "Zal ik langzamer seinen?", ans: "Sein aub langzamer. (QRQ .. wpm)", short: "Lage seinsnelheid", group: "CW & seinen", list: "uitgebreid" },
+      { code: "QRU", ask: "Heeft u nog een bericht voor mij?", ans: "Ik heb nog een bericht voor u.", short: "Bericht, nieuws", group: "Berichten", list: "uitgebreid" },
+      { code: "QRW", ask: "Zal ik doorgeven dat u hem oproept op ..KHz?", ans: "Ik heb doorgegeven dat u hem roept op ....KHz", short: "Frequentie ander station doorgeven", group: "Frequentie", list: "uitgebreid" },
+      { code: "QSD", ask: "Is mijn seinen gebrekkig?", ans: "Uw seinen is gebrekkig.", short: "Gebrek, defect", group: "CW & seinen", list: "uitgebreid" },
+      { code: "QSG", ask: "Zal ik ... telegrammen verzenden per keer?", ans: "Zendt .... telegrammen per keer.", short: "Telegram", group: "Berichten", list: "uitgebreid" },
+      { code: "QSK", ask: "Kunt u mij horen door de signalen heen?", ans: "Ik hoor u door de signalen.", short: "Signaal nemen tussen andere signalen", group: "CW & seinen", list: "uitgebreid" },
+      { code: "QSM", ask: "Zal ik een telegram opnieuw versturen?", ans: "Verstuur een telegram opnieuw.", short: "Verstuur opnieuw", group: "Berichten", list: "uitgebreid" },
+      { code: "QSN", ask: "Kunt u mij horen op ....KHz?", ans: "Ik hoor u op ....MHz", short: "Hoorbaar op andere frequentie", group: "Frequentie", list: "uitgebreid" },
+      { code: "QSP", ask: "Kunt u het bericht doorgeven?", ans: "Ik geef het bericht door.", short: "Doorgeven", group: "Berichten", list: "uitgebreid" },
+      { code: "QSR", ask: "Moet ik mijn call herhalen?", ans: "Herhaal uw call.", short: "Call opnieuw doorgeven", group: "Roepen & identiteit", list: "uitgebreid" },
+      { code: "QSS", ask: "Op welke frequentie zal u werken?", ans: "Ik zal werken op...", short: "Werkfrequentie", group: "Frequentie", list: "uitgebreid" },
+      { code: "QST", ask: "Wat is de code voor een algemene uitzending aan alle amateurs?", ans: "Hier is een uitzending voor alle amateurs.", short: "Algemene mededeling", group: "Berichten", list: "uitgebreid" },
+      { code: "QSU", ask: "Zal ik op deze frequentie blijven?", ans: "Ik blijf op deze frequentie.", short: "Ik blijf hier", group: "Frequentie", list: "uitgebreid" },
+      { code: "QSW", ask: "Kunt u op ...KHz /MHz zenden?", ans: "Ik zend op ... KHz/ MHz", short: "Zendfrequentie", group: "Frequentie", list: "uitgebreid" },
+      { code: "QSX", ask: "Kunt u luisteren naar (callsign) op (frequentie)?", ans: "Ik luister naar (callsign) op (frequentie)", short: "Uitluisteren", group: "Frequentie", list: "uitgebreid" },
+      { code: "QSZ", ask: "Zal ik alles steeds herhalen?", ans: "Herhaal alles enkele malen.", short: "Herhalen", group: "Berichten", list: "uitgebreid" },
+      { code: "QTA", ask: "Zal ik bericht nummer ... annuleren als het nog niet verzonden is?", ans: "Annuleer bericht nummer... als het nog niet verzonden is.", short: "Annuleren", group: "Berichten", list: "uitgebreid" },
+      { code: "QTC", ask: "Hoeveel berichten heeft u verzonden?", ans: "Ik heb ... berichten verzonden.", short: "Aantal berichten", group: "Berichten", list: "uitgebreid" },
+      { code: "QTR", ask: "Wat is de juiste tijd?", ans: "De juiste tijd is...", short: "De juiste tijd", group: "Tijd & planning", list: "uitgebreid" },
+      { code: "QTU", ask: "Wanneer bent u in de lucht?", ans: "Ik ben .... in de lucht.", short: "Tijdstip van zenden", group: "Tijd & planning", list: "uitgebreid" },
+      { code: "QUA", ask: "Heeft u nieuws van ...(callsign)?", ans: "Ik heb nieuws van (callsign).", short: "Nieuws van amateur", group: "Berichten", list: "uitgebreid" },
+      { code: "QUE", ask: "Kunt u (taal) spreken?", ans: "Ik spreek (taal)", short: "Taal", group: "Verkeer", list: "uitgebreid" }
+    ];
+
+    const CODE_MAP = Object.fromEntries(Q_CODES.map((q) => [q.code, q]));
+
+    const EXTRA_SCENARIOS = {
+      QRA: [
+        "Je hoort een nieuw station in het logboek en vraagt naar de stationsnaam.",
+        "Welke code gebruik je om te vragen: 'Hoe heet uw station?'",
+        "Je wilt antwoorden: 'De naam van mijn station is PA1ABC.'",
+        "Eerste contact op 2m: je vraagt naar de aanduiding van het station.",
+        "Een leerling vraagt welke Q-code staat voor stationsnaam/identiteit.",
+        "Je noteert een callsign maar twijfelt aan de officiële stationsnaam.",
+        "Welke Q-code hoort bij het opvragen van de naam van het tegenstation?",
+        "Je stuurt een CW-bericht om de naam van het station te bevestigen.",
+        "In een examenvraag staat: 'Wat is de naam van uw station?'.",
+        "Je wilt melden welke naam bij jouw amateurstation hoort.",
+        "Ezelsbruggetje: A van Aanduiding/naam van het station.",
+        "Je opent een ronde en vraagt kort naar de stationsnaam.",
+        "Een zwak station noemt zijn naam niet; je vraagt het met een Q-code.",
+        "Welke code past bij het antwoord 'Mijn naam van mijn station is...'?",
+        "Je controleert in een contest de naam van het opgeroepen station."
+      ],
+      QRK: [
+        "Hoe goed is mijn audio te verstaan op jouw ontvanger?",
+        "Je vraagt naar de neembaarheid van je uitgezonden signaal.",
+        "Antwoord: 'De neembaarheid is 5 uit 5.' Welke code hoort hierbij?",
+        "Niet de S-meter, maar de verstaanbaarheid van de spraak/CW.",
+        "Examenvraag: 'Wat is de neembaarheid van mijn signaal?'",
+        "Je hoort iemand amper door ruis en geeft een verstaanbaarheidsrapport.",
+        "Welke Q-code meet hoe leesbaar/verstaanbaar het signaal is?",
+        "Je vraagt een mede-amateur of je modulatie duidelijk overkomt.",
+        "Kernwoord: K van Klank / verstaanbaarheid.",
+        "Een station vraagt naar de leesbaarheid van zijn Morse-seinen.",
+        "Je wilt melden dat het signaal nauwelijks te verstaan is.",
+        "Welke code hoort bij 'De neembaarheid verstaanbaarheid is...'?",
+        "Bij een zwakke verbinding wil je eerst weten of woorden doorkomen.",
+        "Je geeft een rapport over de helderheid van de stem.",
+        "Welke Q-code gebruik je voor het opvragen van de neembaarheid?"
+      ],
+      QRL: [
+        "Je schuift op de band en wilt weten of de frequentie bezet is.",
+        "Examenvraag: 'Bent u bezig?'",
+        "Antwoord: 'Ik ben bezig, deze frequentie is in gebruik.'",
+        "Voor je een CQ roept, check je eerst of er al verkeer is.",
+        "Je hoort zacht gepraat en vraagt of het kanaal in gebruik is.",
+        "Welke code gebruik je om een bezette frequentie aan te geven?",
+        "Kernwoord: L van Lijn bezet.",
+        "Een tegenstation vraagt of je een net aan het draaien bent.",
+        "Je wilt melden dat je momenteel bezig bent op deze frequentie.",
+        "Welke Q-code hoort bij het controleren op bezetting?",
+        "In CW stuur je een korte vraag om te zien of iemand luistert/werkt.",
+        "Je onderbreekt per ongeluk een gesprek en meldt dat je bezet was.",
+        "Welke code past bij 'Bent u bezig?' zonder vraagteken in de tabel?",
+        "Je wilt een ander station waarschuwen dat de band al vol is.",
+        "Welke Q-code betekent 'Ik ben bezig'?"
+      ],
+      QRM: [
+        "Een nabijgelegen schakelvoeding veroorzaakt brom op je ontvanger.",
+        "Storing veroorzaakt door een ander station of elektronica.",
+        "Examenvraag: 'Heeft u last van storing? door mens veroorzaakt'",
+        "Je vraagt of een ander station last heeft van man-made interference.",
+        "Een zonnepaneel-omvormer stoort je ontvangst; welke code is dit?",
+        "Kernwoord: M van Menselijke storing.",
+        "Je meldt dat je last hebt van storing door menselijk handelen.",
+        "Welke Q-code gebruik je bij een splatterend buurstation?",
+        "In een contest hoor je een sterke carrier van een ander station.",
+        "Welke code past bij storing door apparatuur van mensen?",
+        "Je wilt vragen of de storing op de band kunstmatig is.",
+        "Antwoord: 'Ik heb last van storing' door een nabije zender.",
+        "Welke Q-code is het tegenovergestelde van natuurstoring?",
+        "Je hoort een zoemtoon van een LED-lamp op 40 meter.",
+        "Welke code hoort bij menselijke interferentie?"
+      ],
+      QRN: [
+        "Bij een onweersbui hoor je harde statische ontladingen.",
+        "Storing veroorzaakt door natuurverschijnselen of atmosfeer.",
+        "Examenvraag: 'Heeft u last van storing? natuurverschijnselen'",
+        "Bliksem op tientallen kilometers afstand geeft gekraak op HF.",
+        "Kernwoord: N van Natuurstoring.",
+        "Je vraagt of het tegenstation ook atmosferische ruis hoort.",
+        "Welke Q-code gebruik je bij zware statische onweersruis?",
+        "Je meldt dat je last hebt van storing door het weer.",
+        "Welke code hoort bij 'Ik heb last van storing' door de natuur?",
+        "Op 80 meter is de ruisvloer extreem hoog door onweer.",
+        "Welke Q-code onderscheidt natuurstoring van menselijke storing?",
+        "Je wilt vragen of de storing van atmosferische oorsprong is.",
+        "Een tropische bui verstoort de ontvangst; welke code past?",
+        "Je noteert in je log dat de verbinding lastig was door onweer.",
+        "Welke Q-code hoort bij natuurverschijnselen als stoorbron?"
+      ],
+      QRO: [
+        "Je wilt meer zendvermogen gebruiken om beter gehoord te worden.",
+        "Examenvraag: 'Zal ik het zendvermogen verhogen?'",
+        "Antwoord: 'Verhoog uw zendvermogen.'",
+        "Je schakelt de eindtrap bij om het signaal op te krikken.",
+        "Kernwoord: O van Opvoeren van vermogen.",
+        "Welke code gebruik je om te vragen of je harder mag zenden?",
+        "Een station vraagt je om met meer watts te gaan werken.",
+        "Je wilt het uitgangsvermogen omhoog brengen.",
+        "Welke Q-code is het tegenovergestelde van lagere power?",
+        "Je vraagt: 'Moet ik mijn vermogen opvoeren?'",
+        "Bij zwakke ontvangst op de lange afstand vraag je om meer power.",
+        "Welke code hoort bij 'Verhoog uw zendvermogen'?",
+        "Je geeft het advies om de PA aan te zetten voor meer bereik.",
+        "Welke Q-code gebruik je voor het verhogen van het vermogen?",
+        "Je wilt melden dat je meer zendvermogen gaat inzetten."
+      ],
+      QRP: [
+        "Je werkt op een kleine accu en wilt het zendvermogen verlagen.",
+        "Examenvraag: 'Zal ik mijn zendvermogen verlagen?'",
+        "Antwoord: 'Verlaag uw vermogen.'",
+        "Je draait de power-knop omlaag naar 5 watt.",
+        "Kernwoord: P van lager vermogen / low power.",
+        "Welke code gebruik je om te vragen of je zachter mag zenden?",
+        "Een nabijgelegen station overstuurt je ontvanger; je vraagt minder vermogen.",
+        "Je wilt het uitgangsvermogen omlaag brengen.",
+        "Welke Q-code is het tegenovergestelde van hoger vermogen?",
+        "Je vraagt: 'Zal ik mijn vermogen verlagen?'",
+        "Bij een lokaal contact heb je geen hoge watts nodig.",
+        "Welke code hoort bij 'Verlaag uw vermogen'?",
+        "Je meldt dat je met een laag vermogen aan het werken bent.",
+        "Welke Q-code past bij het verlagen van het zendvermogen?",
+        "Je wilt energie besparen tijdens een SOTA-activering."
+      ],
+      QRT: [
+        "Je bent klaar met de uitzending en stopt volledig met zenden.",
+        "Examenvraag: 'Zal ik stoppen met zenden?'",
+        "Antwoord: 'Stop met zenden.'",
+        "Je sluit het station af en gaat offline.",
+        "Kernwoord: T van Terminate / stoppen.",
+        "Welke code gebruik je om te vragen of je mag stoppen met zenden?",
+        "Een netleider beëindigt de ronde en vraagt stilte op de frequentie.",
+        "Je wilt melden dat je stopt met zenden.",
+        "Welke Q-code hoort bij 'Stop met zenden'?",
+        "Aan het einde van een lange sessie geef je het eindsignaal.",
+        "Welke code gebruik je om een uitzending definitief te beëindigen?",
+        "Je vraagt: 'Moet ik nu stoppen met zenden?'",
+        "De accu is leeg en je meldt dat je uit de lucht gaat.",
+        "Welke Q-code betekent het beëindigen van het zenden?",
+        "Je geeft aan dat je de zender uitschakelt."
+      ],
+      QRV: [
+        "Je wilt weten of het andere station klaar is voor verkeer.",
+        "Examenvraag: 'Bent u beschikbaar?'",
+        "Antwoord: 'Ik ben beschikbaar.'",
+        "Je staat standby en bent klaar om te ontvangen of te zenden.",
+        "Kernwoord: V van Vrij / gereed.",
+        "Welke code gebruik je om te vragen of iemand beschikbaar is?",
+        "Een station meldt dat hij klaar is voor de volgende oproep.",
+        "Je wilt aangeven dat je paraat staat op de frequentie.",
+        "Welke Q-code hoort bij 'Ik ben beschikbaar'?",
+        "Je controleert of een repeater- of netstation klaar is.",
+        "Welke code past bij 'Bent u beschikbaar?'",
+        "Je laat weten dat je weer achter de transceiver zit.",
+        "Welke Q-code gebruik je voor het melden van gereedheid?",
+        "Je vraagt of de tegenpartij klaar is om het rapport te noteren.",
+        "Welke Q-code betekent beschikbaar zijn?"
+      ],
+      QRX: [
+        "Je vraagt hoelang je moet wachten tot het station weer oproept.",
+        "Examenvraag: 'Wanneer roep u mij weer op?'",
+        "Antwoord: 'Ik zal u ... weer oproepen.'",
+        "Je moet even iets opzoeken en vraagt het station om te wachten.",
+        "Kernwoord: X van wachten op volgende oproep.",
+        "Welke code gebruik je om een korte pauze/wachttijd aan te geven?",
+        "Een tegenstation zegt dat hij over 5 minuten weer oproept.",
+        "Je wilt weten op welk tijdstip je weer geroepen wordt.",
+        "Welke Q-code hoort bij uitstel van de oproep?",
+        "Je vraagt: 'Wanneer kom je weer bij mij terug?'",
+        "Welke code past bij 'Ik zal u ... weer oproepen'?",
+        "Je laat een station even in de wacht staan.",
+        "Welke Q-code gebruik je om aan te geven dat je straks terugkomt?",
+        "Je vraagt om geduld voordat je antwoord geeft.",
+        "Welke code hoort bij het plannen van de volgende oproep?"
+      ],
+      QRZ: [
+        "Je hoort een roep maar weet niet wie de oproep heeft gedaan.",
+        "Examenvraag: 'Door wie word ik geroepen?'",
+        "Antwoord: 'U wordt geroepen door...'",
+        "Je vraagt naar de callsign van het station dat jou aanroept.",
+        "Kernwoord: Z van 'Zeg, wie roept er?'",
+        "Welke code gebruik je om te vragen wie er op de frequentie zit?",
+        "Na een pile-up vraag je welke callsign je heeft aangeroepen.",
+        "Je wilt weten wie jouw CQ heeft beantwoord.",
+        "Welke Q-code hoort bij 'U wordt geroepen door'?",
+        "Je vraagt: 'Wie heeft mij zojuist geroepen?'",
+        "Welke code gebruik je om een oproep te openen en te vragen wie er is?",
+        "Je hoort een zwak signaal en vraagt om de identiteit van de roeper.",
+        "Welke Q-code past bij het opvragen van de aanroeper?",
+        "Je wilt weten welke zender je naam noemde.",
+        "Welke Q-code betekent 'Door wie word ik geroepen?'"
+      ],
+      QSA: [
+        "Je vraagt hoe sterk je signaal binnenkomt op de S-meter.",
+        "Examenvraag: 'Wat is de sterkte van mijn signaal?'",
+        "Antwoord: 'De sterkte van uw signaal is...'",
+        "Je wilt een rapport over de signaalsterkte niet fading.",
+        "Kernwoord: S van Sterkte van het signaal.",
+        "Welke code gebruik je om te vragen naar de S-waarde?",
+        "Een station meldt dat je signaal erg sterk is.",
+        "Je wilt weten hoe krachtig je draaggolf wordt ontvangen.",
+        "Welke Q-code hoort bij 'De sterkte van uw signaal is'?",
+        "Je vraagt: 'Hoe sterk komt mijn signaal bij u aan?'",
+        "Welke code gebruik je voor een signaalsterkte-rapport?",
+        "Je vergelijkt twee antennes en vraagt om de sterkte.",
+        "Welke Q-code hoort bij het meten van de signaalsterkte?",
+        "Je wilt weten of je signaal zwak of sterk binnenkomt.",
+        "Welke Q-code betekent 'Wat is de sterkte van mijn signaal?'"
+      ],
+      QSB: [
+        "Het signaal van het tegenstation verdwijnt en komt steeds terug.",
+        "Examenvraag: 'Verandert de sterkte van mijn signaal fading?'",
+        "Antwoord: 'De sterkte van uw signaal varieert fading.'",
+        "Door ionosferische effecten schommelt de sterkte voortdurend.",
+        "Kernwoord: B van Beweging / fading.",
+        "Welke code gebruik je om te vragen of er fading optreedt?",
+        "Je merkt dat het signaal elke paar seconden wegzakt.",
+        "Je wilt melden dat de sterkte van het signaal niet constant is.",
+        "Welke Q-code hoort bij fading op korte golf?",
+        "Je vraagt: 'Schommelt mijn signaalsterkte?'",
+        "Welke code beschrijft variërende signaalsterkte?",
+        "Een station heeft last van storingsvrije maar golvende ontvangst.",
+        "Welke Q-code past bij 'De sterkte van uw signaal varieert'?",
+        "Je vraagt of de propagatie op en neer gaat.",
+        "Welke Q-code betekent fading?"
+      ],
+      QSL: [
+        "Je wilt bevestigen dat je het bericht volledig hebt ontvangen.",
+        "Examenvraag: 'Kunt u de ontvangst bevestigen?'",
+        "Antwoord: 'Ik bevestig de ontvangst.'",
+        "Je stuurt een bevestiging ook bekend van de kaart.",
+        "Kernwoord: bevestiging van ontvangst.",
+        "Welke code gebruik je om te vragen om ontvangstbevestiging?",
+        "Na een rapport vraag je of alles goed is overgekomen.",
+        "Je wilt formeel bevestigen dat het verkeer is ontvangen.",
+        "Welke Q-code hoort bij 'Ik bevestig de ontvangst'?",
+        "Je vraagt: 'Hebt u mijn bericht ontvangen?'",
+        "Welke code gebruik je voor een ontvangstbevestiging in CW?",
+        "Je bevestigt het einde van een overgedragen bericht.",
+        "Welke Q-code hoort bij het bevestigen van een verbinding?",
+        "Je vraagt of de tegenpartij kan bevestigen dat het klopt.",
+        "Welke Q-code betekent 'Kunt u de ontvangst bevestigen?'"
+      ],
+      QSO: [
+        "Je vraagt of je een radioverbinding kunt maken met een station.",
+        "Examenvraag: 'Kan ik werken met...?'",
+        "Antwoord: 'Ik kan werken met...'",
+        "Je wilt weten of een gesprek/contact mogelijk is.",
+        "Kernwoord: contact / verbinding / werken met.",
+        "Welke code gebruik je om te vragen of een verbinding mogelijk is?",
+        "Je noteert een geslaagd contact in je logboek.",
+        "Je wilt melden dat je een verbinding kunt aangaan met een station.",
+        "Welke Q-code hoort bij 'Ik kan werken met...'?",
+        "Je vraagt: 'Kan ik een verbinding maken met PA0XYZ?'",
+        "Welke code staat voor een radioverbinding tussen amateurs?",
+        "Je controleert of communicatie met een bepaald station lukt.",
+        "Welke Q-code past bij 'Kan ik werken met...?'",
+        "Je vraagt of een contact op deze band haalbaar is.",
+        "Welke Q-code betekent werken/communiceren met iemand?"
+      ],
+      QSY: [
+        "Je wilt samen met een ander station naar een andere frequentie gaan.",
+        "Examenvraag: 'Zal ik van frequentie veranderen?'",
+        "Antwoord: 'Verander van frequentie.'",
+        "De huidige frequentie is druk; je schakelt over naar een andere.",
+        "Kernwoord: wisselen van frequentie.",
+        "Welke code gebruik je om te vragen of je moet verplaatsen?",
+        "Je stelt voor om verder te praten op 145.550 MHz.",
+        "Je wilt melden dat je van frequentie verandert.",
+        "Welke Q-code hoort bij 'Verander van frequentie'?",
+        "Je vraagt: 'Moet ik naar een andere frequentie?'",
+        "Welke code gebruik je om een contact te verhuizen op de band?",
+        "Een station vraagt je om 5 kHz omhoog te gaan.",
+        "Welke Q-code past bij frequentiewissel?",
+        "Je geeft opdracht om van kanaal/frequentie te veranderen.",
+        "Welke Q-code betekent 'Zal ik van frequentie veranderen?'"
+      ],
+      QTH: [
+        "Je vraagt waar het andere station zich geografisch bevindt.",
+        "Examenvraag: 'Wat is uw positie?'",
+        "Antwoord: 'Mijn positie is...'",
+        "Je wilt de woonplaats of coördinaten van het station weten.",
+        "Kernwoord: positie / locatie / thuis.",
+        "Welke code gebruik je om te vragen naar de locatie?",
+        "Je noteert 'Hoeven' als locatie in je logboek.",
+        "Je wilt melden waar jouw station staat opgesteld.",
+        "Welke Q-code hoort bij 'Mijn positie is'?",
+        "Je vraagt: 'Wat is uw huidige locatie?'",
+        "Welke code gebruik je voor het opvragen van de standplaats?",
+        "Een mobiel station geeft zijn nieuwe positie door.",
+        "Welke Q-code past bij 'Wat is uw positie?'",
+        "Je vraagt naar de geografische plek van de tegenpartij.",
+        "Welke Q-code betekent positie/locatie?"
+      ],
+
+      QLE: [
+        "Je vraagt welke signaalkwaliteit een station verwacht te ontvangen.",
+        "Welke code gebruik je voor een inschatting van het toekomstige signaal?",
+        "Voorafgaand aan een verbinding vraag je naar het verwachte rapport.",
+        "Welke Q-code past bij de verwachte kwaliteit van jouw signaal?",
+        "Tijdens een propagatietest pols je wat de tegenpartij verwacht te horen.",
+        "Je wilt weten hoe goed jouw signaal naar verwachting zal doorkomen.",
+        "Welke code hoort bij een verwachting over signaalkwaliteit?",
+        "Een operator informeert naar het te verwachten ontvangstniveau."
+      ],
+      QNI: [
+        "Je wilt je aanmelden voor een lopende radioronde of net.",
+        "Welke code gebruik je om te vragen of je mee mag doen aan het gesprek?",
+        "Een netleider hoort een nieuw station dat zich wil aansluiten.",
+        "Je vraagt toestemming om in te checken bij het avondrondje.",
+        "Welke Q-code staat voor deelnemen aan een lopende ronde?",
+        "Je meldt je kort om deel te nemen aan het verkeer.",
+        "In een netwerkgebeurtenis gebruik je een code om aan te sluiten.",
+        "Welke code past bij het toetreden tot een bestaand gesprek?"
+      ],
+      QRB: [
+        "Je wilt weten hoeveel kilometer er tussen beide stations zit.",
+        "Welke code gebruik je om de hemelsbrede afstand op te vragen?",
+        "Na een DX-verbinding ben je benieuwd naar de onderlinge afstand.",
+        "Je vergelijkt twee gridlocators om de afstand te bepalen.",
+        "Welke Q-code vraagt naar het aantal kilometers tussen jullie?",
+        "Een amateur vraagt hoever jouw station van het zijne verwijderd is.",
+        "In het logboek wil je de afstand tussen beide locaties noteren.",
+        "Welke code hoort bij de geografische tussenruimte?"
+      ],
+      QRG: [
+        "Je twijfelt of je ontvanger exact op de juiste golflengte staat.",
+        "Welke code gebruik je om te vragen op welke frequentie je uitzendt?",
+        "Je vraagt het tegenstation om jouw exacte uitzendfrequentie te noemen.",
+        "Een oude zender heeft geen digitale uitlezing; je vraagt je exacte stand op.",
+        "Welke Q-code geeft iemands exacte frequentie weer?",
+        "Je wilt verifiëren op hoeveel kilohertz je nu werkt.",
+        "Met deze code vraag je om de precieze afstemming van je zender.",
+        "Welke code hoort bij het controleren van de exacte zendfrequentie?"
+      ],
+      QRH: [
+        "Een tegenstation hoort jouw signaal langzaam wegdrijven op de band.",
+        "Welke code gebruik je om te vragen of je frequentie verloopt?",
+        "Bij een nog koude zender kan er drift optreden in de afstemming.",
+        "Je wilt weten of je zendfrequentie stabiel blijft of schommelt.",
+        "Welke Q-code signaleert ongewenste frequentiedrift?",
+        "Een amateur merkt op dat jouw toonhoogte langzaam verandert.",
+        "Je vraagt of jouw frequentie constant is gebleven.",
+        "Welke code hoort bij een variërende afstemfrequentie?"
+      ],
+      QRI: [
+        "In CW wil je weten of jouw Morse-toon zuiver en aangenaam klinkt.",
+        "Welke code gebruik je om te vragen naar de kwaliteit van je toon?",
+        "Je krijgt een rapport over brom of tjilp op jouw CW-signaal.",
+        "Welke Q-code beoordeelt de klankkwaliteit van een CW-toon?",
+        "Na een aanpassing aan je oscillator vraag je hoe de toon klinkt.",
+        "Je vraagt een mede-amateur of jouw draaggolf een schone toon geeft.",
+        "Welke code gebruik je voor de beoordeling van de toonkwaliteit?",
+        "Bij telegrafie controleer je of het signaal helder of rauw klinkt."
+      ],
+      QRJ: [
+        "Een netleider wil weten hoeveel oproepen of gesprekken je nog hebt.",
+        "Welke code gebruik je om het aantal gewenste gesprekken op te vragen?",
+        "Je plant de drukte op een kanaal en vraagt hoeveel contacten iemand wil.",
+        "Welke Q-code informeert naar het aantal te voeren gesprekken?",
+        "Een station wil doorgeven hoeveel gesprekken hij nog wil afhandelen.",
+        "Je wilt vooraf het aantal verbindingen afstemmen.",
+        "Welke code past bij het inventariseren van geplande gesprekken?",
+        "Je vraagt hoeveel afzonderlijke contacten de tegenpartij nog wenst."
+      ],
+      QRQ: [
+        "Je bent ervaren in Morse en vraagt de tegenpartij het tempo op te voeren.",
+        "Welke code gebruik je als het seinen gerust wat vlotter mag?",
+        "De omstandigheden zijn uitstekend; je vraagt om een hogere seinsnelheid.",
+        "Welke Q-code betekent sneller seinen in CW?",
+        "Je moedigt een geoefende operator aan om meer woorden per minuut te seinen.",
+        "Welke code is het directe tegenovergestelde van langzamer seinen?",
+        "Je geeft aan dat je een sneller Morse-tempo prima kunt opnemen.",
+        "Welke code hoort bij het verhogen van de seinsnelheid?"
+      ],
+      QRS: [
+        "De CW-operator seint te snel en je kunt het niet bijhouden.",
+        "Welke code gebruik je om vriendelijk om een lager seintempo te vragen?",
+        "Als beginnende telegrafist vraag je om minder woorden per minuut.",
+        "Welke Q-code betekent langzamer seinen?",
+        "Door ruis en storing vraag je het tegenstation het tempo te verlagen.",
+        "Welke code is het directe tegenovergestelde van sneller seinen?",
+        "Je vraagt om een rustiger ritme zodat je elk teken goed kunt noteren.",
+        "Welke code hoort bij het verlagen van de seinsnelheid?"
+      ],
+      QRU: [
+        "Aan het einde van de ronde check je of er nog post of een boodschap ligt.",
+        "Welke code gebruik je om te vragen of iemand nog een bericht voor je heeft?",
+        "Je wilt aangeven dat je verder geen nieuws of verkeer meer hebt.",
+        "Welke Q-code informeert of er nog berichten klaarstaan?",
+        "Na het wisselen van rapporten vraag je of er nog bijzonderheden zijn.",
+        "Een station vraagt of er nog een mededeling op hem wacht.",
+        "Welke code gebruik je bij het afsluiten om te checken op openstaand nieuws?",
+        "Welke Q-code draait om het wel of niet hebben van een bericht?"
+      ],
+      QRW: [
+        "Je biedt aan een boodschap door te geven dat iemand op een andere frequentie wacht.",
+        "Welke code gebruik je om de oproepfrequentie van een derde station door te geven?",
+        "Je hoort twee vrienden die elkaar mislopen en geeft de juiste kHz door.",
+        "Welke Q-code past bij het attenderen op een oproep op een andere frequentie?",
+        "Je wilt laten weten dat een ander station op een opgegeven frequentie roept.",
+        "Een operator helpt als tussenpersoon met een frequentieverwijzing.",
+        "Welke code gebruik je om door te geven waar iemand wacht om contact te maken?",
+        "Je meldt dat je de oproepfrequentie aan het andere station hebt overgebracht."
+      ],
+      QSD: [
+        "Je merkt dat de Morse-tekens van het tegenstation onregelmatig of verminkt zijn.",
+        "Welke code gebruik je om aan te geven dat het seinen gebrekkig is?",
+        "Een kapotte seinsleutel zorgt voor onduidelijke punten en strepen.",
+        "Welke Q-code signaleert een defect in de manier van seinen?",
+        "Je vraagt of jouw eigen sleutelwerk misschien slordig overkomt.",
+        "Bij automatische sleuteling kunnen contacten denderen; welke code past hier?",
+        "Welke code hoort bij een gebrekkig CW-signaal door het seinen zelf?",
+        "Een mede-amateur waarschuwt dat jouw tekens slecht gevormd zijn."
+      ],
+      QSG: [
+        "Je moet een stapel berichten doorgeven en vraagt hoeveel per reeks.",
+        "Welke code gebruik je om af te stemmen hoeveel telegrammen je per keer verzendt?",
+        "Bij druk berichtenverkeer wil je de groepsgrootte van telegrammen afspreken.",
+        "Welke Q-code regelt het aantal telegrammen per zendbeurt?",
+        "Je vraagt of je vijf telegrammen achter elkaar mag versturen.",
+        "In een noodoefening verdeel je telegrammen in vaste batches.",
+        "Welke code hoort bij het per keer verzenden van telegrammen?",
+        "Een operator vraagt naar de gewenste bundeling van uitgaande berichten."
+      ],
+      QSK: [
+        "Tijdens CW wil je tussen je eigen seinen door toch kunnen meeluisteren.",
+        "Welke code gebruik je voor full break-in werken in Morse?",
+        "Je vraagt of het tegenstation jou tussendoor kan horen terwijl hij seint.",
+        "Welke Q-code hoort bij onderbreken en luisteren tussen andere signalen?",
+        "Een transceiver schakelt ultrasnel tussen zenden en ontvangen bij elke pauze.",
+        "Je wilt direct kunnen onderbreken als er een opmerking is tijdens het seinen.",
+        "Welke code geeft aan dat je door signalen heen kunt meeluisteren?",
+        "Bij snelle CW-verkeersafhandeling vraag je om break-in capaciteit."
+      ],
+      QSM: [
+        "Door fading heb je een verzonden telegram maar gedeeltelijk ontvangen.",
+        "Welke code gebruik je om een telegram opnieuw te laten versturen?",
+        "Een deel van het bericht is weggevallen en je vraagt om een herverzending.",
+        "Welke Q-code verzoekt om een telegram nogmaals te verzenden?",
+        "Na een storing ontbreekt een woord in je kopie en je vraagt herhaling.",
+        "Je biedt aan het vorige telegram helemaal overnieuw te sturen.",
+        "Welke code hoort bij het opnieuw versturen van een telegram?",
+        "In het berichtenverkeer vraag je om een schone tweede poging."
+      ],
+      QSN: [
+        "Je wilt weten of jouw signaal op een andere band of frequentie hoorbaar was.",
+        "Welke code gebruik je om te vragen of iemand je op een bepaalde kHz hoorde?",
+        "Bij een cross-band test check je of je ontvangst bereikt op een andere frequentie.",
+        "Welke Q-code bevestigt dat een station op een opgegeven frequentie is gehoord?",
+        "Je rapporteert dat je een bekende amateur op een andere band hebt opgepikt.",
+        "Een operator test twee frequenties en vraagt waar hij binnenkomt.",
+        "Welke code hoort bij hoorbaarheid op een andere frequentie?",
+        "Je wilt bevestigen dat jouw signaal eerder op een andere MHz te horen was."
+      ],
+      QSP: [
+        "Twee stations horen elkaar niet rechtstreeks, maar jij hoort ze allebei.",
+        "Welke code gebruik je om aan te bieden een bericht als relay door te geven?",
+        "Een amateur vraagt of jij een korte boodschap wilt doorsturen naar een derde.",
+        "Welke Q-code staat voor het doorgeven of relayeren van een bericht?",
+        "Je fungeert als tussenstation om verkeer verder te bezorgen.",
+        "In een velddagnet geef je een bericht door naar het volgende station.",
+        "Welke code past bij het fungeren als schakel voor een boodschap?",
+        "Je meldt dat je het gevraagde bericht netjes hebt overgebracht."
+      ],
+      QSR: [
+        "Je hebt de roepnaam niet helemaal verstaan en wilt dat die nogmaals klinkt.",
+        "Welke code gebruik je om te vragen of iemand zijn call wil herhalen?",
+        "Bij een zwak signaal valt net de laatste letter van de roepnaam weg.",
+        "Welke Q-code vraagt expliciet om herhaling van de call?",
+        "Je vraagt of je zelf jouw eigen roepnaam nog een keer moet geven.",
+        "Tijdens een snelle uitwisseling is de stationsidentiteit gemist.",
+        "Welke code hoort bij het opnieuw doorgeven van de roepnaam?",
+        "Om zeker te zijn van je logboek vraag je de tegenpartij zijn call te herhalen."
+      ],
+      QSS: [
+        "Je wilt vooraf weten welke frequentie het station straks gaat gebruiken.",
+        "Welke code gebruik je om naar de gekozen werkfrequentie te vragen?",
+        "Bij het plannen van een vervolgcontact spreek je de werkfrequentie af.",
+        "Welke Q-code verwijst naar de frequentie waarop gewerkt gaat worden?",
+        "Een station geeft door op welke exacte bandpositie het actief zal zijn.",
+        "Je vraagt op welke werkfrequentie de verbinding wordt voortgezet.",
+        "Welke code hoort bij het aankondigen van de komende werkfrequentie?",
+        "Tijdens een netoverleg bepaal je de vaste werkfrequentie."
+      ],
+      QST: [
+        "Je wilt een belangrijke mededeling sturen aan iedere amateur die luistert.",
+        "Welke code staat voor een algemene uitzending aan alle zendamateurs?",
+        "Het bekende maandblad voor radioamateurs in de VS is vernoemd naar deze code.",
+        "Welke Q-code gebruik je voor een aankondiging of nieuwsbericht aan iedereen?",
+        "Er wordt een landelijke uitzending gestart met informatie voor alle luisteraars.",
+        "Welke code opent een uitzending zonder specifiek tegenstation?",
+        "Een clubzender stuurt wekelijks het verenigingsnieuws uit onder deze code.",
+        "Welke Q-code betekent algemene mededeling voor alle amateurs?"
+      ],
+      QSU: [
+        "Je vraagt of je gewoon op de huidige frequentie moet blijven zitten.",
+        "Welke code gebruik je om te bevestigen dat je niet van frequentie wisselt?",
+        "De omstandigheden zijn stabiel; je blijft netjes op dezelfde plek op de band.",
+        "Welke Q-code betekent: blijf op deze frequentie?",
+        "In plaats van verhuizen spreek je af op het huidige kanaal te blijven.",
+        "Een station laat weten dat hij voorlopig op exact deze frequentie blijft.",
+        "Welke code hoort bij het handhaven van de huidige frequentie?",
+        "Je vraagt of het tegenstation hier blijft luisteren."
+      ],
+      QSW: [
+        "Je vraagt of het andere station wil zenden op een specifieke opgegeven frequentie.",
+        "Welke code gebruik je om een gewenste zendfrequentie door te geven of te vragen?",
+        "Bij split-werking spreek je exact af op welke kHz of MHz wordt uitgezonden.",
+        "Welke Q-code geeft aan op welke frequentie een station gaat zenden?",
+        "Je verzoekt een station om naar een opgegeven zendfrequentie te gaan.",
+        "Een amateur meldt op welke exacte MHz zijn zender nu actief is.",
+        "Welke code hoort bij het afspreken van een zendfrequentie?",
+        "Je vraagt op welke concrete frequentie de uitzending zal plaatsvinden."
+      ],
+      QSX: [
+        "Een DX-station zendt zelf op één frequentie maar luistert op een andere.",
+        "Welke code gebruik je om te vragen naar een bepaald station te luisteren op een opgegeven frequentie?",
+        "Je geeft aan dat je een specifieke callsign uitluistert op een genoemde plek op de band.",
+        "Welke Q-code betekent uitluisteren op een andere frequentie?",
+        "Tijdens een expeditie vraagt de operator om op een opgegeven frequentie te luisteren.",
+        "Je vraagt een vriend om een zwak station op 20 meter in de gaten te houden.",
+        "Welke code hoort bij het luisteren naar een opgegeven callsign?",
+        "In een pile-up gebruik je deze code om het split-luistervenster aan te geven."
+      ],
+      QSZ: [
+        "De verbinding is zo slecht dat elk woord of elke zin meerdere keren moet worden gezonden.",
+        "Welke code gebruik je om te vragen alles steeds te herhalen?",
+        "Bij zware fading en ruis vraag je elk deel dubbel of meervoudig te seinen.",
+        "Welke Q-code betekent: herhaal alles enkele malen?",
+        "Je biedt aan het hele bericht meermalen te versturen voor zekerheid.",
+        "In zwakke CW-omstandigheden voorkomt dubbele herhaling fouten.",
+        "Welke code hoort bij het herhaald doorgeven van de volledige tekst?",
+        "Een operator vraagt om herhaling van elk onderdeel tijdens een storing."
+      ],
+      QTA: [
+        "Een bericht dat nog niet verstuurd is hoeft niet meer verzonden te worden.",
+        "Welke code gebruik je om een specifiek berichtnummer te annuleren?",
+        "De inhoud van telegram nummer 4 is achterhaald en moet vervallen.",
+        "Welke Q-code betekent het intrekken of annuleren van een bericht?",
+        "Je vraagt of je een nog niet verzonden boodschap mag schrappen.",
+        "In noodverkeer wordt een verouderde melding formeel teruggetrokken.",
+        "Welke code hoort bij het annuleren van een berichtnummer?",
+        "Een operator laat weten dat een gepland bericht niet meer door hoeft."
+      ],
+      QTC: [
+        "Je wilt weten hoeveel uitgaande berichten een station in totaal heeft.",
+        "Welke code gebruik je om te vragen naar het aantal verzonden berichten?",
+        "In een contest gebruik je deze code voor het uitwisselen van eerdere contacten.",
+        "Welke Q-code vraagt of meldt hoeveel berichten zijn verwerkt?",
+        "De netleider inventariseert het aantal berichten in de wachtrij.",
+        "Een station geeft door dat het vijf berichten klaar heeft liggen.",
+        "Welke code hoort bij het tellen van verzonden berichten?",
+        "Tijdens een verkeersronde informeer je naar het volume aan berichten."
+      ],
+      QTR: [
+        "Je wilt jouw stationsklok gelijkzetten met die van het tegenstation.",
+        "Welke code gebruik je om te vragen wat de exacte tijd is?",
+        "Voor je logboek controleer je snel de juiste UTC-tijd.",
+        "Welke Q-code vraagt naar het actuele tijdstip?",
+        "Een mede-amateur geeft nauwkeurig de huidige tijd door.",
+        "Je verifieert of de tijd in jouw logprogramma nog klopt.",
+        "Welke code hoort bij het opvragen van de juiste kloktijd?",
+        "Bij het openen van een avondnet stem je de exacte begintijd af."
+      ],
+      QTU: [
+        "Je wilt weten op welke tijden een station meestal actief is.",
+        "Welke code gebruik je om te vragen wanneer iemand in de lucht is?",
+        "Je stemt een volgend contact af door naar het zendschema te vragen.",
+        "Welke Q-code informeert naar de openingstijden van een station?",
+        "Een amateur laat weten dat hij vanaf acht uur weer te horen zal zijn.",
+        "Je vraagt op welk dagdeel het tegenstation doorgaans uitzendt.",
+        "Welke code hoort bij het doorgeven van het tijdstip van zenden?",
+        "Bij een clubstation vraag je naar de geplande uitzendtijden."
+      ],
+      QUA: [
+        "Je hebt een tijdje niets gehoord van een gemeenschappelijke radiovriend.",
+        "Welke code gebruik je om te vragen of iemand nieuws heeft van een bepaalde amateur?",
+        "Je informeert of een tegenstation recent nog contact of bericht van een callsign kreeg.",
+        "Welke Q-code vraagt naar nieuws over een ander station?",
+        "Een operator meldt dat hij goed nieuws heeft gehoord over een collega-amateur.",
+        "Tijdens een ronde pols je hoe het gaat met een afwezig lid.",
+        "Welke code hoort bij het vragen naar informatie over een andere callsign?",
+        "Je wilt weten of er recent iets vernomen is van een specifieke zendamateur."
+      ],
+      QUE: [
+        "Je neemt deel aan een internationaal contact en vraagt welke taal wordt gesproken.",
+        "Welke code gebruik je om te vragen of iemand een bepaalde taal spreekt?",
+        "Een amateur meldt dat hij zowel Nederlands als Engels spreekt.",
+        "Welke Q-code gebruik je in telefonie om de voertaal af te stemmen?",
+        "Tijdens een DX-gesprek controleer je of je naar een andere taal kunt overschakelen.",
+        "Welke code hoort bij het aangeven van je spreektaal?",
+        "In een internationale ronde spreek je af welke taal jullie gebruiken.",
+        "Je vraagt of de tegenpartij naast Engels ook Duits verstaat."
+      ]
+    };
+
+    /**
+     * Bouwt voor elke Q-code een lijst van 250 unieke vraagformuleringen op.
+     * Combineert standaardvragen, praktijkvoorbeelden en vaste sjablonen zonder het antwoord te verklappen.
+     * @returns {Object<string, string[]>} Object met per Q-code een lijst van unieke vragen.
+     */
+    function buildQuestionBank() {
+      const TARGET_PER_CODE = 250;
+      const bank = {};
+
+      const bands = ["160m", "80m", "40m", "30m", "20m", "15m", "10m", "6m", "2m", "70cm"];
+      const modes = ["CW", "SSB", "FT8", "FM", "RTTY", "AM"];
+      const contexts = [
+        "tijdens een DX-pile-up",
+        "in een weekendcontest",
+        "bij een velddag",
+        "tijdens een SOTA-activering",
+        "in een avondrondje op de club",
+        "tijdens een noodoefening",
+        "bij een mobiele rit",
+        "tijdens een QRP-sessie",
+        "bij een repeater-check-in",
+        "tijdens een Morse-training"
+      ];
+      const callsigns = ["PA1ABC", "PE2XYZ", "PD0RVR", "DL3KLM", "G4QRS", "ON7TUV", "F5LMN", "K2DEF"];
+      const frames = [
+        (item, c) => `Examenvraag ${c.band} ${c.mode}: ${item.ask}`,
+        (item, c) => `Situatie ${c.ctx}: ${item.ask} - ${c.call}`,
+        (item, c) => `Logboek-opmerking ${c.band}: ${item.short} - ${c.call}`,
+        (item, c) => `CW/SSB-verkeer ${c.mode}: welke code hoort bij de melding dat het station in kwestie reageert met "${item.ans}"?`,
+        (item, c) => `Casus ${c.ctx} op ${c.band}: ${item.short}`,
+        (item, c) => `Vraag van ${c.call} in ${c.mode}: ${item.ask}`,
+        (item, c) => `Bevestiging ${c.band}: welk signaal past bij de reactie "${item.ans}"?`,
+        (item, c) => `Korte check ${c.ctx}: herken de betekenis "${item.short}".`,
+        (item, c) => `Examen-variant ${c.mode}: ${item.ask}`,
+        (item, c) => `Praktijk ${c.call} op ${c.band} ${c.ctx}: ${item.short}`
+      ];
+
+      /**
+       * Schoont een vraagtekst op (verwijdert overbodige tekens/spaties)
+       * en zorgt ervoor dat de vraag eindigt met precies één vraagteken.
+       */
+      const sanitizePromptText = (text) => {
+        let cleaned = String(text)
+          .replace(/\boefenvraag\b/gi, "")
+          .replace(/\bvraag\s+\d+\s*:\s*/gi, "")
+          .replace(/[()]/g, "")
+          .replace(/\s+([,.;:?!])/g, "$1")
+          .replace(/\?{2,}/g, "?")
+          .replace(/\s{2,}/g, " ")
+          .replace(/^[\s\-–—:,]+|[\s\-–—]+$/g, "")
+          .trim();
+
+        if (!cleaned) return "";
+
+        cleaned = cleaned.replace(/\.+$/g, "").trim();
+        if (!cleaned) return "";
+
+        if (/\?+$/.test(cleaned)) {
+          return cleaned.replace(/\?+$/g, "?");
+        }
+        if (/\?(["'”’])$/.test(cleaned)) {
+          return cleaned.replace(/\?(["'”’])$/, "$1?");
+        }
+        return `${cleaned}?`;
+      };
+
+      /** Zet speciale regex-tekens om zodat een tekst veilig als zoekpatroon te gebruiken is. */
+      const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      /** Controleert of de vraagtekst niet per ongeluk de Q-code of het antwoord verklapt. */
+      const leaksAnswer = (text, item) => {
+        const lower = text.toLowerCase();
+        const codeBase = item.code.split(" ")[0];
+        const codeRegex = new RegExp(`\\b${escapeRegExp(codeBase)}\\b`, "i");
+        if (codeRegex.test(text)) return true;
+        const ansLower = item.ans.toLowerCase().replace(/\.\.\./g, "").trim();
+        if (ansLower.length > 8 && lower.includes(ansLower)) return true;
+        return false;
+      };
+
+      for (const item of Q_CODES) {
+        const seen = new Set();
+        const list = [];
+
+        /** Voegt een vraag toe aan de lijst als deze uniek, geldig en antwoordvrij is. */
+        const addUnique = (text) => {
+          if (list.length >= TARGET_PER_CODE) return;
+          const clean = sanitizePromptText(text);
+          if (!clean || leaksAnswer(clean, item)) return;
+          const key = clean.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            list.push(clean);
+          }
+        };
+
+        addUnique(`Vraagvorm: "${item.ask}"`);
+        addUnique(`Kernomschrijving: ${item.short}`);
+        addUnique(`Categorie ${item.group}: ${item.short}`);
+        addUnique(`Welke code hoort bij: ${item.ask}`);
+        addUnique(`Examen-opgave ${item.group}: ${item.ask}`);
+        addUnique(`Logboek-notitie: ${item.short}`);
+        addUnique(`Context: ${item.ask} - ${item.group}`);
+        addUnique(`Radiogesprek vraag: ${item.ask}`);
+        addUnique(`Korte betekenis: ${item.short}`);
+        addUnique(`Officiële vraag: ${item.ask}`);
+
+        for (const s of EXTRA_SCENARIOS[item.code] || []) {
+          addUnique(s);
+        }
+
+        let step = 0;
+        let guard = 0;
+        while (list.length < TARGET_PER_CODE && guard < 30000) {
+          const frame = frames[step % frames.length];
+          const ctxObj = {
+            band: bands[(step * 3 + item.code.charCodeAt(0)) % bands.length],
+            mode: modes[(step * 5 + item.code.charCodeAt(1)) % modes.length],
+            ctx: contexts[(step * 7 + item.code.charCodeAt(2)) % contexts.length],
+            call: callsigns[(step * 11 + item.code.charCodeAt(0)) % callsigns.length],
+            idx: step + 1
+          };
+          addUnique(frame(item, ctxObj));
+
+          if (list.length < TARGET_PER_CODE && guard > 150) {
+            addUnique(`${item.group} · ${ctxObj.band}/${ctxObj.mode} ${ctxObj.ctx}: ${item.short}`);
+          }
+          if (list.length < TARGET_PER_CODE && guard > 400) {
+            addUnique(`Welke code past bij "${item.ask}" op ${ctxObj.band} in ${ctxObj.mode}?`);
+          }
+          if (list.length < TARGET_PER_CODE && guard > 800) {
+            addUnique(`${ctxObj.ctx} · ${ctxObj.call}: ${item.ask}`);
+          }
+          step += 1;
+          guard += 1;
+        }
+
+        let pad = 1;
+        while (list.length < TARGET_PER_CODE && pad < 5000) {
+          const band = bands[pad % bands.length];
+          const mode = modes[pad % modes.length];
+          const ctx = contexts[pad % contexts.length];
+          const call = callsigns[pad % callsigns.length];
+          addUnique(`${call} op ${band} ${mode}, ${ctx}: ${item.ask}`);
+          pad += 1;
+        }
+
+        bank[item.code] = list.slice(0, TARGET_PER_CODE);
+      }
+      return bank;
+    }
+
+    const QUESTION_BANK = buildQuestionBank();
+    const LONG_LIST_EXTRA_COUNT = Q_CODES.filter((q) => q.list === "uitgebreid").length;
+
+    /* =========================================================================
+     * 2. GELUIDSEFFECTEN (WEB AUDIO API — GEEN EXTERNE BESTANDEN NODIG)
+     * ========================================================================= */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    /**
+     * Maakt (eenmalig) de geluidsmotor van de browser klaar en hervat deze indien nodig.
+     * @returns {AudioContext|null} De actieve AudioContext, of null als geluid uitstaat/niet ondersteund is.
+     */
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    /** Speelt een kort, vrolijk oplopend deuntje af bij een goed antwoord. */
+    function playCheerSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const t = now + idx * 0.08;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.14, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.38);
+      });
+    }
+
+    /** Speelt een realistisch scheidsrechtersfluitje (dubbel signaal) af bij een fout antwoord. */
+    function playRefWhistleSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      /** Genereert één fluitstoot met lichte trilling en luchtgeruis. */
+      const triggerBlast = (startOffset, duration, startFreq, endFreq, peakGain, trillRate, trillDepth) => {
+        const t0 = now + startOffset;
+        const tEnd = t0 + duration;
+
+        const oscMain = ctx.createOscillator();
+        const oscChamber = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGainMain = ctx.createGain();
+        const lfoGainChamber = ctx.createGain();
+
+        oscMain.type = "sine";
+        oscMain.frequency.setValueAtTime(startFreq, t0);
+        oscMain.frequency.exponentialRampToValueAtTime(endFreq, tEnd);
+
+        oscChamber.type = "triangle";
+        oscChamber.frequency.setValueAtTime(startFreq * 1.007, t0);
+        oscChamber.frequency.exponentialRampToValueAtTime(endFreq * 1.005, tEnd);
+
+        lfo.type = "sine";
+        lfo.frequency.setValueAtTime(trillRate, t0);
+        lfoGainMain.gain.setValueAtTime(trillDepth, t0);
+        lfoGainChamber.gain.setValueAtTime(trillDepth * 0.65, t0);
+
+        lfo.connect(lfoGainMain);
+        lfo.connect(lfoGainChamber);
+        lfoGainMain.connect(oscMain.frequency);
+        lfoGainChamber.connect(oscChamber.frequency);
+
+        const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
+        const noiseBuffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+        const noiseData = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < sampleCount; i++) {
+          noiseData[i] = Math.random() * 2 - 1;
+        }
+        const noiseSource = ctx.createBufferSource();
+        noiseSource.buffer = noiseBuffer;
+
+        const airFilter = ctx.createBiquadFilter();
+        airFilter.type = "bandpass";
+        airFilter.frequency.setValueAtTime(startFreq, t0);
+        airFilter.Q.setValueAtTime(4.5, t0);
+
+        const chamberGain = ctx.createGain();
+        chamberGain.gain.setValueAtTime(0.22, t0);
+
+        const airGain = ctx.createGain();
+        airGain.gain.setValueAtTime(peakGain * 0.16, t0);
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, t0);
+        masterGain.gain.linearRampToValueAtTime(peakGain, t0 + 0.018);
+        masterGain.gain.setValueAtTime(peakGain * 0.96, tEnd - 0.08);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, tEnd);
+
+        oscMain.connect(masterGain);
+        oscChamber.connect(chamberGain);
+        chamberGain.connect(masterGain);
+
+        noiseSource.connect(airFilter);
+        airFilter.connect(airGain);
+        airGain.connect(masterGain);
+
+        masterGain.connect(ctx.destination);
+
+        oscMain.start(t0);
+        oscChamber.start(t0);
+        lfo.start(t0);
+        noiseSource.start(t0);
+
+        oscMain.stop(tEnd + 0.02);
+        oscChamber.stop(tEnd + 0.02);
+        lfo.stop(tEnd + 0.02);
+        noiseSource.stop(tEnd + 0.02);
+      };
+
+      triggerBlast(0.0, 0.16, 2920, 2860, 0.22, 42, 110);
+      triggerBlast(0.22, 0.78, 2880, 2710, 0.26, 46, 125);
+    }
+
+    /** Werkt de tekst en actieve stijl van zowel de desktop- als mobiele geluidsknop bij. */
+    function syncSoundButtons() {
+      const label = soundEnabled ? "🔊 Geluid aan" : "🔇 Geluid uit";
+      const desktopBtn = document.getElementById("soundToggle");
+      const mobileBtn = document.getElementById("mobileSoundToggle");
+      if (desktopBtn) {
+        desktopBtn.textContent = label;
+        desktopBtn.classList.toggle("active", soundEnabled);
+      }
+      if (mobileBtn) {
+        mobileBtn.textContent = label;
+        mobileBtn.classList.toggle("active", soundEnabled);
+      }
+    }
+
+    /** Zet het geluid aan of uit en werkt de knoppen direct bij. */
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      syncSoundButtons();
+      if (soundEnabled) getAudioCtx();
+    }
+
+    /* =========================================================================
+     * 3. QUIZ-STATUS, LIJSTKEUZE & OPSLAG (LOCALSTORAGE)
+     * ========================================================================= */
+    const LETTERS = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "qcodes_quiz_stats_v1";
+
+    let directionMode = "mixed";
+    let listMode = "beperkt";
+    let qrefShowAll = false;
+    let qrefSearchMode = "dial";
+    let qrefDial2Idx = 0;
+    let qrefDial3Idx = 0;
+    let qrefTextQuery = "";
+    let screenMode = "picker";
+    let locked = false;
+    let autoAdvanceTimer = null;
+
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    let totalWrong = 0;
+    let lastSavedAt = null;
+    let currentQuestion = null;
+
+    const codeStats = {};
+    const unusedPromptIndices = {};
+    let selectedCodes = new Set(Q_CODES.filter((q) => q.list === "beperkt").map((q) => q.code));
+    const RECENT_CODE_COOLDOWN = 5;
+    let recentAskedCodes = [];
+
+    /** Geeft de lijst met Q-codes terug die horen bij de gekozen modus (Beperkt of Uitgebreid). */
+    function getPoolCodes() {
+      if (listMode === "lang") return Q_CODES;
+      return Q_CODES.filter((q) => q.list === "beperkt");
+    }
+
+    /** Berekent het totaal aantal unieke vragen en het minimum aantal per code in de actieve lijst. */
+    function getPoolStats() {
+      const pool = getPoolCodes();
+      const totalUnique = pool.reduce((sum, q) => sum + (QUESTION_BANK[q.code] ? QUESTION_BANK[q.code].length : 0), 0);
+      const minPerCode = pool.length > 0
+        ? Math.min(...pool.map((q) => (QUESTION_BANK[q.code] ? QUESTION_BANK[q.code].length : 0)))
+        : 0;
+      return { pool, totalUnique, minPerCode };
+    }
+
+    /** Werkt de labeltekst van de lijstknop en de statusbadge bovenaan bij. */
+    function syncListModeButton() {
+      const btn = document.getElementById("listModeToggle");
+      const listPill = document.getElementById("listPill");
+      const isLang = listMode === "lang";
+      if (btn) {
+        btn.textContent = isLang ? "📚 Lijst: Uitgebreid" : "📚 Lijst: Beperkt";
+        btn.classList.toggle("active", isLang);
+      }
+      if (listPill) {
+        listPill.textContent = isLang ? "📚 Uitgebreid" : "📚 Beperkt";
+      }
+    }
+
+    /** Schakelt tussen de beperkte lijst (17 codes) en de uitgebreide lijst (47 codes) en ververst het scherm. */
+    function toggleListMode() {
+      listMode = listMode === "beperkt" ? "lang" : "beperkt";
+      const pool = getPoolCodes();
+      selectedCodes = new Set(pool.map((q) => q.code));
+      recentAskedCodes = [];
+      syncListModeButton();
+      savePersistentStats();
+      updateHeaderStats();
+
+      if (qcodesModal && qcodesModal.classList.contains("open")) {
+        qrefShowAll = false;
+        qrefDial2Idx = 0;
+        qrefDial3Idx = 0;
+        renderQcodesRefModal();
+      }
+
+      if (screenMode === "picker") renderPickerScreen();
+      else if (screenMode === "summary") showSummary();
+      else if (!locked) nextQuestion();
+    }
+
+    /** Zet alle scoretellers op 0 en schudt voor elke Q-code opnieuw alle beschikbare vraagvarianten. */
+    function initEmptyStats() {
+      recentAskedCodes = [];
+      for (const q of Q_CODES) {
+        codeStats[q.code] = { correct: 0, wrong: 0, asked: 0 };
+        unusedPromptIndices[q.code] = shuffleArray(QUESTION_BANK[q.code].map((_, i) => i));
+      }
+    }
+
+    /**
+     * Zet een opgeslagen datum/tijd om naar een leesbaar Nederlands label voor de statusbalk.
+     * @param {string|null} isoString - Datum in ISO-formaat.
+     * @returns {string} Leesbare tekst met tijdstempel.
+     */
+    function formatSavedTimestamp(isoString) {
+      if (!isoString) return "💾 Nog niet opgeslagen";
+      const d = new Date(isoString);
+      if (Number.isNaN(d.getTime())) return "💾 Opgeslagen";
+      return `💾 Opgeslagen · ${d.toLocaleDateString("nl-NL", { day: "2-digit", month: "2-digit" })} ${d.toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" })}`;
+    }
+
+    /**
+     * Slaat alle scores, de gekozen lijst en de geselecteerde Q-codes op in de browser (localStorage).
+     * @param {string|null} [timestamp] - Tijdstip van opslaan (standaard: nu).
+     */
+    function savePersistentStats(timestamp = new Date().toISOString()) {
+      lastSavedAt = timestamp;
+      try {
+        const payload = {
+          version: 1,
+          lastSavedAt: lastSavedAt,
+          listMode: listMode,
+          totals: { answered: totalAnswered, correct: totalCorrect, wrong: totalWrong },
+          selectedCodes: Array.from(selectedCodes),
+          codeStats
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    /** Laadt eerder opgeslagen scores en keuzes terug uit de browser (localStorage). */
+    function loadPersistentStats() {
+      initEmptyStats();
+      lastSavedAt = null;
+      listMode = "beperkt";
+      selectedCodes = new Set(getPoolCodes().map((q) => q.code));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.listMode === "beperkt" || parsed.listMode === "lang")) {
+          listMode = parsed.listMode;
+        }
+        let hasSavedScoreInfo = false;
+        if (parsed && parsed.codeStats) {
+          let sumCorrect = 0;
+          let sumWrong = 0;
+          let sumAsked = 0;
+          for (const q of Q_CODES) {
+            const s = parsed.codeStats[q.code];
+            if (s) {
+              const c = Number(s.correct) || 0;
+              const w = Number(s.wrong) || 0;
+              const a = Number(s.asked) || (c + w);
+              codeStats[q.code] = { correct: c, wrong: w, asked: a };
+              sumCorrect += c;
+              sumWrong += w;
+              sumAsked += a;
+            }
+          }
+          if (parsed.totals) {
+            totalCorrect = Number(parsed.totals.correct) || sumCorrect;
+            totalWrong = Number(parsed.totals.wrong) || sumWrong;
+            totalAnswered = Number(parsed.totals.answered) || Math.max(sumAsked, totalCorrect + totalWrong);
+          } else {
+            totalCorrect = sumCorrect;
+            totalWrong = sumWrong;
+            totalAnswered = Math.max(sumAsked, totalCorrect + totalWrong);
+          }
+          hasSavedScoreInfo = totalAnswered > 0 || totalCorrect > 0 || totalWrong > 0 || sumAsked > 0;
+        }
+        if (parsed && typeof parsed.lastSavedAt === "string") lastSavedAt = parsed.lastSavedAt;
+        const poolSet = new Set(getPoolCodes().map((q) => q.code));
+        if (hasSavedScoreInfo && parsed && Array.isArray(parsed.selectedCodes)) {
+          const valid = parsed.selectedCodes.filter((c) => poolSet.has(c));
+          selectedCodes = new Set(valid.length > 0 ? valid : Array.from(poolSet));
+        } else {
+          selectedCodes = poolSet;
+        }
+      } catch (_) {
+        initEmptyStats();
+        listMode = "beperkt";
+        selectedCodes = new Set(getPoolCodes().map((q) => q.code));
+      }
+    }
+
+    /** Wist alle opgeslagen scores in localStorage, zet tellers op 0 en selecteert alle codes opnieuw. */
+    function resetAllScoresAndPools() {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+      locked = false;
+      totalAnswered = 0;
+      totalCorrect = 0;
+      totalWrong = 0;
+      lastSavedAt = null;
+      recentAskedCodes = [];
+      selectedCodes = new Set(getPoolCodes().map((q) => q.code));
+
+      initEmptyStats();
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      savePersistentStats(null);
+      updateHeaderStats();
+
+      if (screenMode === "picker") renderPickerScreen();
+      else if (screenMode === "summary") showSummary();
+      else { screenMode = "quiz"; nextQuestion(); }
+    }
+
+    /**
+     * Schudt een lijst in willekeurige volgorde zonder het origineel aan te passen.
+     * @param {Array} arr - De lijst die geschud moet worden.
+     * @returns {Array} Een nieuwe, geschudde kopie van de lijst.
+     */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /** Werkt alle tellers, teksten en knopstatussen in de bovenbalk bij (en verbergt het naslagwerk tijdens het spelen). */
+    function updateHeaderStats() {
+      const { totalUnique, minPerCode } = getPoolStats();
+      const listLabel = listMode === "lang" ? "Uitgebreid (47 codes)" : "Beperkte lijst";
+      document.getElementById("headerSubtitle").textContent =
+        `Eindeloze training · ${listLabel} · ${totalUnique.toLocaleString("nl-NL")} unieke vragen (${minPerCode}/code) · 500ms goed / 5s fout & geluid`;
+      const listPill = document.getElementById("listPill");
+      if (listPill) {
+        listPill.textContent = listMode === "lang" ? "📚 Uitgebreid" : "📚 Beperkt";
+      }
+      document.getElementById("totalPill").textContent = `Totaal: ${totalAnswered}`;
+      document.getElementById("okPill").textContent = `Goed: ${totalCorrect}`;
+      document.getElementById("badPill").textContent = `Fout: ${totalWrong}`;
+      document.getElementById("savedPill").textContent = formatSavedTimestamp(lastSavedAt);
+      document.getElementById("stopBtn").disabled = screenMode === "picker";
+      document.body.classList.toggle("quiz-active", screenMode === "quiz");
+
+      const refBtn = document.getElementById("qcodesRefBtn");
+      if (refBtn) {
+        refBtn.hidden = screenMode === "quiz";
+      }
+      if (screenMode === "quiz") {
+        closeQcodesModal();
+      }
+    }
+
+    /* =========================================================================
+     * 4. CODEKEUZE, QUIZVRAGEN & RESULTATENOVERZICHT
+     * ========================================================================= */
+
+    /** Geeft de door de gebruiker aangevinkte Q-codes terug (of de hele lijst als er niets is gekozen). */
+    function getActiveCodes() {
+      const pool = getPoolCodes();
+      const list = pool.filter((q) => selectedCodes.has(q.code));
+      return list.length > 0 ? list : pool;
+    }
+
+    /** Selecteert automatisch de Q-codes waarop de meeste fouten zijn gemaakt om gericht te oefenen. */
+    function selectMostWrongCodes() {
+      const pool = getPoolCodes();
+      const withErrors = pool
+        .filter((q) => (codeStats[q.code].wrong || 0) > 0)
+        .sort((a, b) => codeStats[b.code].wrong - codeStats[a.code].wrong);
+
+      if (withErrors.length > 0) {
+        const maxWrong = codeStats[withErrors[0].code].wrong;
+        const picked = withErrors
+          .filter((q) => codeStats[q.code].wrong >= Math.max(1, Math.ceil(maxWrong * 0.5)))
+          .slice(0, 8);
+        selectedCodes = new Set(picked.map((q) => q.code));
+      } else {
+        selectedCodes = new Set();
+      }
+      savePersistentStats();
+      renderPickerScreen();
+    }
+
+    /** Tekent het keuzescherm waarin je Q-codes kunt aan- of uitvinken voordat je de quiz start. */
+    function renderPickerScreen() {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+      screenMode = "picker";
+      locked = false;
+      updateHeaderStats();
+
+      const pool = getPoolCodes();
+      const deltaCodes = Q_CODES.filter((q) => q.list === "uitgebreid").map((q) => q.code);
+      const hasAnyWrong = pool.some((q) => (codeStats[q.code].wrong || 0) > 0);
+      const selectedInPoolCount = pool.filter((q) => selectedCodes.has(q.code)).length;
+      const allSelected = selectedInPoolCount === pool.length && pool.length > 0;
+      const isOnlyDeltaSelected =
+        listMode === "lang" &&
+        deltaCodes.length > 0 &&
+        selectedInPoolCount === deltaCodes.length &&
+        deltaCodes.every((c) => selectedCodes.has(c));
+      const listLabel = listMode === "lang" ? `Uitgebreid (${pool.length} codes)` : "Beperkte lijst";
+      const main = document.getElementById("mainCard");
+
+      const longListNotice = listMode === "lang" && LONG_LIST_EXTRA_COUNT > 0
+        ? `<div class="list-notice">📚 <strong>Uitgebreid actief:</strong> ${pool.length} Q-codes totaal (17 beperkt + ${LONG_LIST_EXTRA_COUNT} extra codes met de tag <em>uitgebreid</em>).</div>`
+        : "";
+
+      const deltaButtonHtml = listMode === "lang"
+        ? `<button class="chip-btn delta-btn ${isOnlyDeltaSelected ? "active" : ""}" type="button" id="selectDeltaBtn" title="Selecteer alleen de ${deltaCodes.length} nieuwe Q-codes uit Uitgebreid">Delta</button>`
+        : "";
+
+      main.innerHTML = `
+        <div class="q-meta">Voorbereiding · Codekeuze · ${listLabel}</div>
+        <h2 class="question">Welke Q-codes wil je oefenen?</h2>
+        ${longListNotice}
+
+        <div class="picker-toolbar">
+          <div class="picker-actions">
+            <button class="chip-btn ${allSelected ? "active" : ""}" type="button" id="toggleAllBtn" aria-pressed="${allSelected}">
+              Alles
+            </button>
+            ${deltaButtonHtml}
+            <button class="chip-btn" type="button" id="selectWrongBtn" ${hasAnyWrong ? "" : "disabled"}>
+              Meest fout beantwoorde Q-codes
+            </button>
+          </div>
+          <button class="btn start-full" type="button" id="startQuizBtn">Start quiz</button>
+        </div>
+
+        <div class="picker-grid">
+          ${pool.map((q) => {
+            const s = codeStats[q.code];
+            const isSel = selectedCodes.has(q.code);
+            const errCount = s.wrong || 0;
+            const badgeText = errCount > 0 ? `${errCount} fout` : `${s.correct || 0} goed`;
+            const listTagHtml = q.list === "uitgebreid" ? `<span class="code-tile-list-tag">uitgebreid</span>` : "";
+            return `
+              <button class="code-tile ${isSel ? "selected" : ""}" type="button" data-code="${q.code}">
+                <div class="code-tile-top">
+                  <span class="code-tile-code">${q.code}</span>
+                  <span class="code-tile-badge ${errCount > 0 ? "has-err" : ""}">${badgeText}</span>
+                </div>
+                ${listTagHtml}
+                <div class="code-tile-desc">${q.short}</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="picker-warning" id="pickerWarning">
+          Selecteer minimaal 1 Q-code om de quiz te starten.
+        </div>
+      `;
+
+      main.querySelectorAll(".code-tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          const code = tile.dataset.code;
+          if (selectedCodes.has(code)) selectedCodes.delete(code);
+          else selectedCodes.add(code);
+          savePersistentStats();
+          renderPickerScreen();
+        });
+      });
+
+      document.getElementById("toggleAllBtn").addEventListener("click", () => {
+        if (allSelected) {
+          selectedCodes = new Set();
+        } else {
+          selectedCodes = new Set(pool.map((q) => q.code));
+        }
+        savePersistentStats();
+        renderPickerScreen();
+      });
+
+      const selectDeltaBtn = document.getElementById("selectDeltaBtn");
+      if (selectDeltaBtn) {
+        selectDeltaBtn.addEventListener("click", () => {
+          selectedCodes = new Set(deltaCodes);
+          savePersistentStats();
+          renderPickerScreen();
+        });
+      }
+
+      document.getElementById("selectWrongBtn").addEventListener("click", selectMostWrongCodes);
+
+      document.getElementById("startQuizBtn").addEventListener("click", () => {
+        if (pool.filter((q) => selectedCodes.has(q.code)).length === 0) {
+          document.getElementById("pickerWarning").classList.add("show");
+          return;
+        }
+        screenMode = "quiz";
+        updateHeaderStats();
+        nextQuestion();
+      });
+    }
+
+    /**
+     * Kiest een ongebruikte vraagformulering voor de opgegeven Q-code.
+     * Zodra alle 250 varianten zijn geweest, wordt de stapel automatisch opnieuw geschud.
+     * @param {string} code - De Q-code waarvoor een vraag nodig is.
+     * @returns {string} De gekozen vraagtekst.
+     */
+    function pickNextPromptForCode(code) {
+      if (!Array.isArray(unusedPromptIndices[code]) || unusedPromptIndices[code].length === 0) {
+        unusedPromptIndices[code] = shuffleArray(QUESTION_BANK[code].map((_, i) => i));
+      }
+      const promptIdx = unusedPromptIndices[code].pop();
+      return QUESTION_BANK[code][promptIdx];
+    }
+
+    /** Bepaalt de vraagrichting: vast (code→omschrijving / omschrijving→code) of willekeurig afwisselend. */
+    function pickDirection() {
+      if (directionMode === "code-to-desc" || directionMode === "desc-to-code") return directionMode;
+      return Math.random() < 0.5 ? "code-to-desc" : "desc-to-code";
+    }
+
+    /** Kiest een nieuwe Q-code (met herhalingspauze), stelt vier antwoordopties samen en toont de vraag op het scherm. */
+    function nextQuestion() {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+      locked = false;
+      screenMode = "quiz";
+      updateHeaderStats();
+
+      const pool = getPoolCodes();
+      const activeCodes = getActiveCodes();
+      const cooldownSet = new Set(recentAskedCodes.slice(-RECENT_CODE_COOLDOWN));
+      let candidateCodes = activeCodes.filter((q) => !cooldownSet.has(q.code));
+
+      if (candidateCodes.length === 0) {
+        const lastCode = recentAskedCodes[recentAskedCodes.length - 1];
+        const nonImmediate = activeCodes.filter((q) => q.code !== lastCode);
+        candidateCodes = nonImmediate.length > 0 ? nonImmediate : activeCodes;
+      }
+
+      const target = candidateCodes[Math.floor(Math.random() * candidateCodes.length)];
+      recentAskedCodes.push(target.code);
+      if (recentAskedCodes.length > Math.max(RECENT_CODE_COOLDOWN * 2, 16)) {
+        recentAskedCodes = recentAskedCodes.slice(-Math.max(RECENT_CODE_COOLDOWN * 2, 16));
+      }
+
+      const promptText = pickNextPromptForCode(target.code);
+      const dir = pickDirection();
+
+      const distractorPool = activeCodes.filter((q) => q.code !== target.code);
+      const fallbackPool = pool.filter((q) => q.code !== target.code);
+      const distractors = shuffleArray(distractorPool.length >= 3 ? distractorPool : fallbackPool).slice(0, 3);
+
+      const optionItems = shuffleArray([target, ...distractors]);
+      const correctIndex = optionItems.findIndex((item) => item.code === target.code);
+
+      currentQuestion = { target, promptText, dir, optionItems, correctIndex };
+
+      const main = document.getElementById("mainCard");
+      const { target: currentTarget, promptText: currentPromptText, dir: currentDir, optionItems: currentOptionItems } = currentQuestion;
+
+      const isCodeToDesc = currentDir === "code-to-desc";
+      const heroHtml = isCodeToDesc ? `<div class="code-hero">${currentTarget.code}</div>` : "";
+      const promptHtml = isCodeToDesc
+        ? `Welke omschrijving hoort bij de Q-code <strong>${currentTarget.code}</strong>?`
+        : currentPromptText;
+      const listBadgeText = currentTarget.list === "uitgebreid" ? " · uitgebreid" : "";
+
+      main.innerHTML = `
+        <div class="q-top">
+          <span class="q-meta">${isCodeToDesc ? "Q-code → Omschrijving" : "Omschrijving → Q-code"}${listBadgeText}</span>
+          <div class="hint-area">
+            <button class="hint-btn" type="button" id="hintBtn" aria-expanded="false">💡 Hint</button>
+            <span class="q-tag" id="hintValue" hidden></span>
+          </div>
+        </div>
+        ${heroHtml}
+        <h2 class="question">${promptHtml}</h2>
+        <div class="options">
+          ${currentOptionItems.map((opt, idx) => {
+            const label = isCodeToDesc ? `${opt.short} — <em>${opt.ask}</em>` : `<strong>${opt.code}</strong>`;
+            return `
+              <button class="option-btn" type="button" data-idx="${idx}">
+                <span class="key-badge hue-${idx}">${LETTERS[idx]}</span>
+                <span class="option-label">${label}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        <div class="feedback-banner" id="feedbackBanner">
+          <div class="feedback-content" id="feedbackText"></div>
+          <div class="countdown-track">
+            <div class="countdown-fill" id="countdownFill"></div>
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleAnswer(Number(btn.dataset.idx)));
+      });
+
+      const hintBtn = document.getElementById("hintBtn");
+      const hintValue = document.getElementById("hintValue");
+      if (hintBtn && hintValue) {
+        let hintOpen = false;
+        hintValue.textContent = currentTarget.group;
+        hintBtn.addEventListener("click", () => {
+          hintOpen = !hintOpen;
+          hintValue.hidden = !hintOpen;
+          hintBtn.textContent = hintOpen ? "💡 Verberg hint" : "💡 Hint";
+          hintBtn.classList.toggle("active", hintOpen);
+          hintBtn.setAttribute("aria-expanded", String(hintOpen));
+        });
+      }
+    }
+
+    /**
+     * Controleert het gekozen antwoord, werkt scores/opslag bij, speelt geluid af
+     * en gaat automatisch door na 0,5 seconde (goed) of 5 seconden (fout).
+     * @param {number} chosenIdx - Index (0 t/m 3) van de gekozen antwoordknop.
+     */
+    function handleAnswer(chosenIdx) {
+      if (locked || screenMode !== "quiz") return;
+      locked = true;
+      getAudioCtx();
+
+      const { target, correctIndex, dir } = currentQuestion;
+      const isCorrect = chosenIdx === correctIndex;
+      const delayMs = isCorrect ? 500 : 5000;
+      const delayLabel = isCorrect ? "500ms" : "5s";
+
+      totalAnswered += 1;
+      codeStats[target.code].asked = (codeStats[target.code].asked || 0) + 1;
+      if (isCorrect) {
+        totalCorrect += 1;
+        codeStats[target.code].correct += 1;
+        playCheerSound();
+      } else {
+        totalWrong += 1;
+        codeStats[target.code].wrong += 1;
+        playRefWhistleSound();
+      }
+      savePersistentStats();
+      updateHeaderStats();
+
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIndex) btn.classList.add("correct");
+        if (idx === chosenIdx && !isCorrect) btn.classList.add("wrong");
+      });
+
+      const banner = document.getElementById("feedbackBanner");
+      const textEl = document.getElementById("feedbackText");
+      const fillEl = document.getElementById("countdownFill");
+
+      banner.className = `feedback-banner show ${isCorrect ? "ok" : "bad"}`;
+      const rightSummary = dir === "code-to-desc" ? `${target.code} = ${target.short}` : `${target.code} (${target.short})`;
+
+      textEl.innerHTML = isCorrect
+        ? `<span>🎉 <strong>Goed!</strong> Juiste antwoord: ${rightSummary}</span><span>Volgende vraag over ${delayLabel}…</span>`
+        : `<span>📣 <strong>Fout!</strong> Juiste antwoord: ${rightSummary}</span><span>Volgende vraag over ${delayLabel}…</span>`;
+
+      void fillEl.offsetWidth;
+      fillEl.classList.add(isCorrect ? "animating-ok" : "animating-bad");
+
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = setTimeout(() => { nextQuestion(); }, delayMs);
+    }
+
+    /** Toont het resultatenoverzicht met totaalscores, gekleurde heatmap en Top 5 goed/fout. */
+    function showSummary() {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+      screenMode = "summary";
+      updateHeaderStats();
+
+      const pool = getPoolCodes();
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      const qualifiedRows = pool.map((q) => {
+        const s = codeStats[q.code];
+        const attempts = s.correct + s.wrong;
+        const wrongRate = attempts > 0 ? Math.round((s.wrong / attempts) * 100) : 0;
+        const okRate = attempts > 0 ? Math.round((s.correct / attempts) * 100) : 0;
+        return { ...q, correct: s.correct, wrong: s.wrong, attempts, okRate, wrongRate };
+      }).filter((r) => r.attempts >= 2);
+
+      const bestList = qualifiedRows
+        .filter((r) => r.correct > 0)
+        .sort((a, b) => (b.okRate !== a.okRate ? b.okRate - a.okRate : b.correct - a.correct))
+        .slice(0, 5);
+
+      const worstList = qualifiedRows
+        .filter((r) => r.wrong > 0)
+        .sort((a, b) => (b.wrongRate !== a.wrongRate ? b.wrongRate - a.wrongRate : b.wrong - a.wrong))
+        .slice(0, 5);
+
+      const heatmapRows = pool.map((q) => {
+        const s = codeStats[q.code];
+        const correct = s.correct || 0;
+        const wrong = s.wrong || 0;
+        const total = correct + wrong;
+        const accuracyVal = total > 0 ? Math.round((correct / total) * 100) : null;
+
+        let level = "none";
+        let statusText = "Nog niet geoefend";
+        let statusClass = "none";
+        let isInsufficient = false;
+
+        if (total > 0) {
+          if (accuracyVal > 95) { level = "good"; statusText = "Uitstekend (>95%)"; statusClass = "ok"; }
+          else if (accuracyVal >= 85) { level = "lime"; statusText = "Goed (85–95%) · klik voor focus"; statusClass = "lime"; }
+          else if (accuracyVal >= 70) { level = "mid"; statusText = "Redelijk (70–84%) · klik voor focus"; statusClass = "mid"; }
+          else if (accuracyVal >= 60) { level = "orange"; isInsufficient = true; statusText = "Onvoldoende (60–69%) · klik om te trainen"; statusClass = "orange"; }
+          else { level = "poor"; isInsufficient = true; statusText = "Onvoldoende (<60%) · klik om te trainen"; statusClass = "warn"; }
+        }
+
+        return { code: q.code, short: q.short, correct, wrong, total, accuracy: accuracyVal, level, isInsufficient, statusText, statusClass, isSelected: selectedCodes.has(q.code) };
+      });
+
+      const insufficientCount = heatmapRows.filter((r) => r.isInsufficient).length;
+      const listLabel = listMode === "lang" ? `Uitgebreid (${pool.length} codes)` : "Beperkte lijst";
+
+      const main = document.getElementById("mainCard");
+      main.innerHTML = `
+        <div class="q-meta">Overzicht &amp; Resultaten · ${listLabel}</div>
+        <h2 class="question">Jouw Q-codes prestaties</h2>
+
+        <div class="summary-grid">
+          <div class="stat-box"><div class="label">Beantwoord</div><div class="val">${totalAnswered}</div></div>
+          <div class="stat-box"><div class="label">Goed</div><div class="val" style="color: var(--ok);">${totalCorrect}</div></div>
+          <div class="stat-box"><div class="label">Fout</div><div class="val" style="color: var(--bad);">${totalWrong}</div></div>
+          <div class="stat-box"><div class="label">Nauwkeurigheid</div><div class="val" style="color: var(--accent);">${accuracy}%</div></div>
+        </div>
+
+        <section class="heatmap-section" aria-label="Q-code heatmap">
+          <div class="heatmap-header">
+            <div>
+              <h3>🌡️ Heatmap per Q-code</h3>
+              <div class="subtitle">
+                ${insufficientCount > 0
+                  ? `${insufficientCount} Q-code${insufficientCount === 1 ? "" : "s"} nog onvoldoende (&lt; 70% of meer fout dan goed). Klik op een tegel om de selectie te wisselen.`
+                  : "Klik op een tegel om die Q-code te selecteren of deselecteren voor je volgende training."}
+              </div>
+            </div>
+            <div class="heatmap-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(100,116,139,0.5);"></span>Geen data</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(220,38,38,0.82);"></span>&lt;60%</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(249,115,22,0.82);"></span>60–69%</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(234,179,8,0.85);"></span>70–84%</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgba(132,204,22,0.85);"></span>85–95%</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:rgb(32, 230, 104);"></span>&gt;95%</span>
+            </div>
+          </div>
+          <div class="heatmap-grid">
+            ${heatmapRows.map((r) => `
+              <button class="heatmap-tile level-${r.level} ${r.isSelected ? "is-focused" : ""}" type="button" data-heat-code="${r.code}" title="${r.code} (${r.short}) — klik om selectie te wisselen">
+                <div class="heatmap-top">
+                  <span class="heatmap-code">${r.code}</span>
+                  <span class="heatmap-pct">${r.accuracy === null ? "—" : `${r.accuracy}%`}</span>
+                </div>
+                <div class="heatmap-sub">${r.correct}✓ · ${r.wrong}✗ · ${r.total} totaal</div>
+                <div class="heatmap-status ${r.statusClass}">${r.statusText}${r.isSelected ? " · geselecteerd" : ""}</div>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+
+        <div class="columns">
+          <div class="rank-card">
+            <h3>🏆 Top 5 meest goed beantwoord</h3>
+            ${bestList.length > 0 ? bestList.map((r) => `
+              <div class="rank-row">
+                <div class="rank-head"><span><strong>${r.code}</strong> · ${r.short}</span><span>${r.correct} goed (${r.okRate}%)</span></div>
+                <div class="bar-bg"><div class="bar-ok" style="width:${r.okRate}%;"></div></div>
+              </div>
+            `).join("") : `<div class="rank-empty">Nog geen Q-code minimaal 2× met een goed antwoord beantwoord.</div>`}
+          </div>
+
+          <div class="rank-card">
+            <h3>⚠️ Top 5 meest fout beantwoord</h3>
+            ${worstList.length > 0 ? worstList.map((r) => `
+              <div class="rank-row">
+                <div class="rank-head"><span><strong>${r.code}</strong> · ${r.short}</span><span>${r.wrong} fout (${r.wrongRate}%)</span></div>
+                <div class="bar-bg"><div class="bar-bad" style="width:${r.wrongRate}%;"></div></div>
+              </div>
+            `).join("") : `<div class="rank-empty">Er zijn nog geen fouten gemaakt.</div>`}
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn secondary" type="button" id="trainInsufficientBtn" ${insufficientCount > 0 ? "" : "disabled"}>Train onvoldoende codes (${insufficientCount})</button>
+          <button class="btn secondary" type="button" id="summaryPickerBtn">Codekeuze</button>
+          <button class="btn" type="button" id="resumeBtn">Verder spelen</button>
+        </div>
+      `;
+
+      main.querySelectorAll(".heatmap-tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          const code = tile.dataset.heatCode;
+          if (selectedCodes.has(code)) selectedCodes.delete(code);
+          else selectedCodes.add(code);
+          savePersistentStats();
+          showSummary();
+        });
+      });
+
+      const trainInsufficientBtn = document.getElementById("trainInsufficientBtn");
+      if (trainInsufficientBtn) {
+        trainInsufficientBtn.addEventListener("click", () => {
+          const weakCodes = heatmapRows.filter((r) => r.isInsufficient).map((r) => r.code);
+          if (weakCodes.length === 0) return;
+          selectedCodes = new Set(weakCodes);
+          savePersistentStats();
+          screenMode = "quiz";
+          updateHeaderStats();
+          nextQuestion();
+        });
+      }
+
+      document.getElementById("summaryPickerBtn").addEventListener("click", renderPickerScreen);
+      document.getElementById("resumeBtn").addEventListener("click", () => { screenMode = "quiz"; updateHeaderStats(); nextQuestion(); });
+    }
+
+    /* =========================================================================
+     * 5. MENU'S, Q-CODES NASLAGWERK (MET DRAAISCHIJF) & UITLEG-VENSTER
+     * ========================================================================= */
+    const optionsMenu = document.getElementById("optionsMenu");
+    const optionsBtn = document.getElementById("optionsBtn");
+    const optionsDropdown = document.getElementById("optionsDropdown");
+
+    const qcodesModal = document.getElementById("qcodesModal");
+    const qcodesRefBtn = document.getElementById("qcodesRefBtn");
+    const qcodesCloseBtn = document.getElementById("qcodesCloseBtn");
+    const qcodesCloseIcon = document.getElementById("qcodesCloseIcon");
+    const qcodesShowAllToggle = document.getElementById("qcodesShowAllToggle");
+    const qcodesRefGrid = document.getElementById("qcodesRefGrid");
+    const qcodesRefStatus = document.getElementById("qcodesRefStatus");
+    const qcodesModalSubtitle = document.getElementById("qcodesModalSubtitle");
+
+    const qrefModeDialBtn = document.getElementById("qrefModeDialBtn");
+    const qrefModeTextBtn = document.getElementById("qrefModeTextBtn");
+    const qrefMobileDialBtn = document.getElementById("qrefMobileDialBtn");
+    const qrefMobileTextBtn = document.getElementById("qrefMobileTextBtn");
+    const qrefMobileActiveFilter = document.getElementById("qrefMobileActiveFilter");
+    const qrefPopupOverlay = document.getElementById("qrefPopupOverlay");
+    const qrefPopupTitle = document.getElementById("qrefPopupTitle");
+    const qrefPopupCloseIcon = document.getElementById("qrefPopupCloseIcon");
+    const qrefPopupDoneBtn = document.getElementById("qrefPopupDoneBtn");
+    const qrefPopupMatchCount = document.getElementById("qrefPopupMatchCount");
+    const qrefDialArea = document.getElementById("qrefDialArea");
+    const qrefTextArea = document.getElementById("qrefTextArea");
+    const qrefTextInput = document.getElementById("qrefTextInput");
+    const qrefTextClearBtn = document.getElementById("qrefTextClearBtn");
+    const qrefMatchCount = document.getElementById("qrefMatchCount");
+    const dialReadoutCode = document.getElementById("dialReadoutCode");
+    const dialResetBtn = document.getElementById("dialResetBtn");
+    const dialDrum2 = document.getElementById("dialDrum2");
+    const dialDrum3 = document.getElementById("dialDrum3");
+    const dial2PrevBtn = document.getElementById("dial2PrevBtn");
+    const dial2NextBtn = document.getElementById("dial2NextBtn");
+    const dial2PrevVal = document.getElementById("dial2PrevVal");
+    const dial2CurrVal = document.getElementById("dial2CurrVal");
+    const dial2NextVal = document.getElementById("dial2NextVal");
+    const dial3PrevBtn = document.getElementById("dial3PrevBtn");
+    const dial3NextBtn = document.getElementById("dial3NextBtn");
+    const dial3PrevVal = document.getElementById("dial3PrevVal");
+    const dial3CurrVal = document.getElementById("dial3CurrVal");
+    const dial3NextVal = document.getElementById("dial3NextVal");
+
+    const helpModal = document.getElementById("helpModal");
+    const helpBtn = document.getElementById("helpBtn");
+    const helpCloseBtn = document.getElementById("helpCloseBtn");
+    const helpCloseIcon = document.getElementById("helpCloseIcon");
+
+    /** Sluit het uitklapmenu onder de knop 'Opties'. */
+    function closeOptionsMenu() {
+      if (!optionsDropdown || !optionsBtn) return;
+      optionsDropdown.classList.remove("open");
+      optionsBtn.setAttribute("aria-expanded", "false");
+    }
+
+    /** Opent op de smartphone de pop-up met de draaischijf of de tekstfilter. */
+    function openQrefMobilePopup(mode) {
+      qrefSearchMode = mode;
+      renderQcodesRefModal();
+      if (qrefPopupOverlay) {
+        qrefPopupOverlay.classList.add("mobile-open");
+      }
+      if (mode === "text" && qrefTextInput) {
+        setTimeout(() => qrefTextInput.focus(), 60);
+      }
+    }
+
+    /** Sluit de mobiele zoekfilter pop-up zodat de resultaten direct zichtbaar zijn. */
+    function closeQrefMobilePopup() {
+      if (qrefPopupOverlay) {
+        qrefPopupOverlay.classList.remove("mobile-open");
+      }
+    }
+
+    /** Geeft de Q-codes voor het naslagwerk terug op alfabetische volgorde (actieve lijst of alle 47). */
+    function getQrefBaseItems() {
+      const source = qrefShowAll ? Q_CODES : getPoolCodes();
+      return source.slice().sort((a, b) => a.code.localeCompare(b.code, "nl"));
+    }
+
+    /**
+     * Bepaalt welke letters beschikbaar zijn op het 2e en 3e wiel van de Q-code draaischijf.
+     * @param {Array} baseItems - Alle Q-codes die nu in het overzicht getoond mogen worden.
+     * @param {string} [pos2Char=""] - Eventueel al gekozen 2e letter om het 3e wiel te beperken.
+     * @returns {{pos2Options: string[], pos3Options: string[]}} De beschikbare keuzes per draaiwiel.
+     */
+    function getDialOptions(baseItems, pos2Char = "") {
+      const pos2Set = new Set(baseItems.map((item) => item.code[1]).filter(Boolean));
+      const pos2Options = ["", ...Array.from(pos2Set).sort((a, b) => a.localeCompare(b, "nl"))];
+
+      const filteredForPos3 = pos2Char
+        ? baseItems.filter((item) => item.code[1] === pos2Char)
+        : baseItems;
+      const pos3Set = new Set(filteredForPos3.map((item) => item.code[2]).filter(Boolean));
+      const pos3Options = ["", ...Array.from(pos3Set).sort((a, b) => a.localeCompare(b, "nl"))];
+
+      return { pos2Options, pos3Options };
+    }
+
+    /**
+     * Tekent de huidige letter en de twee aangrenzende letters op één draaiwiel.
+     * @param {HTMLElement} prevEl - Knop voor de vorige letter.
+     * @param {HTMLElement} currEl - Veld voor de gekozen letter.
+     * @param {HTMLElement} nextEl - Knop voor de volgende letter.
+     * @param {string[]} options - Alle letters op dit wiel.
+     * @param {number} idx - Positie van de huidige letter.
+     */
+    function renderDialDrum(prevEl, currEl, nextEl, options, idx) {
+      const len = options.length;
+      if (len === 0) return;
+      const safeIdx = ((idx % len) + len) % len;
+      const prevIdx = (safeIdx - 1 + len) % len;
+      const nextIdx = (safeIdx + 1) % len;
+      const formatChar = (ch) => ch || "·";
+      if (prevEl) prevEl.textContent = formatChar(options[prevIdx]);
+      if (currEl) currEl.textContent = formatChar(options[safeIdx]);
+      if (nextEl) nextEl.textContent = formatChar(options[nextIdx]);
+    }
+
+    /** Filtert de Q-codes via de draaischijf of het zoekveld en tekent de kaartjes in het naslagwerk. */
+    function renderQcodesRefModal() {
+      if (!qcodesRefGrid || !qcodesRefStatus || !qcodesShowAllToggle) return;
+      const baseItems = getQrefBaseItems();
+      const activeBankLabel = listMode === "lang" ? "Uitgebreid" : "Beperkt (17)";
+      const isShowingFullList = qrefShowAll || listMode === "lang";
+
+      if (qcodesModalSubtitle) {
+        qcodesModalSubtitle.textContent = qrefShowAll
+          ? `Volledige lijst · Alle ${Q_CODES.length} Q-codes op alfabetische volgorde`
+          : `Geselecteerde vragenbank: ${activeBankLabel} · alfabetisch gesorteerd`;
+      }
+
+      qcodesRefStatus.innerHTML = qrefShowAll
+        ? `<span class="help-pill-demo accent">Volledige lijst (${baseItems.length})</span><span>Alfabetisch overzicht van alle beschikbare Q-codes.</span>`
+        : `<span class="help-pill-demo accent">📚 ${activeBankLabel}</span><span>Getoond: <strong>${baseItems.length}</strong> Q-codes (A–Z).</span>`;
+
+      if (listMode === "lang") {
+        qcodesShowAllToggle.hidden = true;
+      } else {
+        qcodesShowAllToggle.hidden = false;
+        qcodesShowAllToggle.classList.toggle("active", qrefShowAll);
+        qcodesShowAllToggle.textContent = isShowingFullList
+          ? "Toon geselecteerde lijst (17)"
+          : `Toon volledige lijst (${Q_CODES.length})`;
+      }
+
+      const isDial = qrefSearchMode === "dial";
+      if (qrefModeDialBtn && qrefModeTextBtn && qrefDialArea && qrefTextArea) {
+        qrefModeDialBtn.classList.toggle("active", isDial);
+        qrefModeTextBtn.classList.toggle("active", !isDial);
+        qrefDialArea.hidden = !isDial;
+        qrefTextArea.hidden = isDial;
+      }
+      if (qrefMobileDialBtn && qrefMobileTextBtn) {
+        qrefMobileDialBtn.classList.toggle("active", isDial);
+        qrefMobileTextBtn.classList.toggle("active", !isDial);
+      }
+      if (qrefPopupTitle) {
+        qrefPopupTitle.textContent = isDial ? "🎛️ Q-code draaischijf" : "🔎 Zoek op tekst";
+      }
+
+      let itemsToShow = baseItems;
+      let activeFilterLabel = "Geen filter";
+
+      if (isDial) {
+        const { pos2Options } = getDialOptions(baseItems);
+        qrefDial2Idx = ((qrefDial2Idx % pos2Options.length) + pos2Options.length) % pos2Options.length;
+        const pos2Char = pos2Options[qrefDial2Idx];
+
+        const { pos3Options } = getDialOptions(baseItems, pos2Char);
+        qrefDial3Idx = ((qrefDial3Idx % pos3Options.length) + pos3Options.length) % pos3Options.length;
+        const pos3Char = pos3Options[qrefDial3Idx];
+
+        renderDialDrum(dial2PrevVal, dial2CurrVal, dial2NextVal, pos2Options, qrefDial2Idx);
+        renderDialDrum(dial3PrevVal, dial3CurrVal, dial3NextVal, pos3Options, qrefDial3Idx);
+
+        if (dialReadoutCode) {
+          dialReadoutCode.textContent = `Q ${pos2Char || "·"} ${pos3Char || "·"}`;
+        }
+
+        if (pos2Char || pos3Char) {
+          activeFilterLabel = `Filter: Q${pos2Char || "·"}${pos3Char || "·"}`;
+        }
+
+        itemsToShow = baseItems.filter((item) => {
+          const match2 = !pos2Char || item.code[1] === pos2Char;
+          const match3 = !pos3Char || item.code[2] === pos3Char;
+          return match2 && match3;
+        });
+      } else {
+        const query = qrefTextQuery.trim().toLowerCase();
+        if (query) {
+          activeFilterLabel = `Filter: "${qrefTextQuery.trim()}"`;
+          itemsToShow = baseItems.filter((item) => {
+            const haystack = `${item.code} ${item.short} ${item.ask} ${item.ans} ${item.group}`.toLowerCase();
+            return haystack.includes(query);
+          });
+        }
+      }
+
+      const matchText = `${itemsToShow.length} van ${baseItems.length} gevonden`;
+      if (qrefMatchCount) qrefMatchCount.textContent = matchText;
+      if (qrefPopupMatchCount) qrefPopupMatchCount.textContent = matchText;
+      if (qrefMobileActiveFilter) qrefMobileActiveFilter.textContent = activeFilterLabel;
+
+      if (itemsToShow.length === 0) {
+        qcodesRefGrid.innerHTML = `<div class="qref-empty">Geen Q-codes gevonden voor deze zoekopdracht.</div>`;
+        return;
+      }
+
+      qcodesRefGrid.innerHTML = itemsToShow.map((item) => {
+        const isExtra = item.list === "uitgebreid";
+        const extraTag = isExtra ? `<span class="code-tile-list-tag">uitgebreid</span>` : "";
+        return `
+          <article class="qref-card ${isExtra ? "is-extra" : ""}">
+            <div class="qref-card-head">
+              <span class="qref-code">${item.code}</span>
+              <div class="qref-badges">
+                ${extraTag}
+                <span class="qref-group-tag">${item.group}</span>
+              </div>
+            </div>
+            <div class="qref-short">${item.short}</div>
+            <div class="qref-detail">
+              <div><strong>Vraag:</strong> ${item.ask || "—"}</div>
+              <div><strong>Antwoord:</strong> ${item.ans || "—"}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * Draait het 2e letterwiel voor- of achteruit en zet het 3e wiel terug als de 2e letter verandert.
+     * @param {number} delta - Stapgrootte (-1 = omhoog, +1 = omlaag).
+     */
+    function stepDial2(delta) {
+      const baseItems = getQrefBaseItems();
+      const { pos2Options } = getDialOptions(baseItems);
+      const prevChar2 = pos2Options[((qrefDial2Idx % pos2Options.length) + pos2Options.length) % pos2Options.length];
+      qrefDial2Idx = (qrefDial2Idx + delta + pos2Options.length) % pos2Options.length;
+      const nextChar2 = pos2Options[qrefDial2Idx];
+      if (prevChar2 !== nextChar2) {
+        qrefDial3Idx = 0;
+      }
+      renderQcodesRefModal();
+    }
+
+    /**
+     * Draait het 3e letterwiel voor- of achteruit en filtert het overzicht direct bij.
+     * @param {number} delta - Stapgrootte (-1 = omhoog, +1 = omlaag).
+     */
+    function stepDial3(delta) {
+      const baseItems = getQrefBaseItems();
+      const { pos2Options } = getDialOptions(baseItems);
+      const pos2Char = pos2Options[((qrefDial2Idx % pos2Options.length) + pos2Options.length) % pos2Options.length];
+      const { pos3Options } = getDialOptions(baseItems, pos2Char);
+      qrefDial3Idx = (qrefDial3Idx + delta + pos3Options.length) % pos3Options.length;
+      renderQcodesRefModal();
+    }
+
+    /** Opent het Q-codes naslagwerk met standaardfilters (geblokkeerd tijdens het spelen tegen spieken). */
+    function openQcodesModal() {
+      closeOptionsMenu();
+      closeQrefMobilePopup();
+      if (screenMode === "quiz") return;
+      if (!qcodesModal) return;
+      qrefShowAll = false;
+      qrefSearchMode = "dial";
+      qrefDial2Idx = 0;
+      qrefDial3Idx = 0;
+      qrefTextQuery = "";
+      if (qrefTextInput) qrefTextInput.value = "";
+      renderQcodesRefModal();
+      qcodesModal.classList.add("open");
+      const bodyEl = qcodesModal.querySelector(".modal-body");
+      if (bodyEl) bodyEl.scrollTop = 0;
+    }
+
+    /** Sluit het Q-codes naslagwerk. */
+    function closeQcodesModal() {
+      closeQrefMobilePopup();
+      if (!qcodesModal) return;
+      qcodesModal.classList.remove("open");
+    }
+
+    /** Opent het venster met de volledige uitleg en scrolt automatisch naar boven. */
+    function openHelpModal() {
+      closeOptionsMenu();
+      if (!helpModal) return;
+      helpModal.classList.add("open");
+      const bodyEl = helpModal.querySelector(".modal-body");
+      if (bodyEl) bodyEl.scrollTop = 0;
+    }
+
+    /** Sluit het venster met de uitleg. */
+    function closeHelpModal() {
+      if (!helpModal) return;
+      helpModal.classList.remove("open");
+    }
+
+    /* =========================================================================
+     * 6. KNOPPEN, TOETSENBORD-SNELTOETSEN & OPSTARTEN
+     * ========================================================================= */
+    if (qcodesRefBtn) qcodesRefBtn.addEventListener("click", openQcodesModal);
+    if (qcodesCloseBtn) qcodesCloseBtn.addEventListener("click", closeQcodesModal);
+    if (qcodesCloseIcon) qcodesCloseIcon.addEventListener("click", closeQcodesModal);
+    if (qcodesShowAllToggle) {
+      qcodesShowAllToggle.addEventListener("click", () => {
+        qrefShowAll = !qrefShowAll;
+        qrefDial2Idx = 0;
+        qrefDial3Idx = 0;
+        renderQcodesRefModal();
+        const bodyEl = qcodesModal && qcodesModal.querySelector(".modal-body");
+        if (bodyEl) bodyEl.scrollTop = 0;
+      });
+    }
+
+    if (qrefModeDialBtn) {
+      qrefModeDialBtn.addEventListener("click", () => {
+        qrefSearchMode = "dial";
+        renderQcodesRefModal();
+      });
+    }
+    if (qrefModeTextBtn) {
+      qrefModeTextBtn.addEventListener("click", () => {
+        qrefSearchMode = "text";
+        renderQcodesRefModal();
+        if (qrefTextInput) qrefTextInput.focus();
+      });
+    }
+    if (qrefMobileDialBtn) {
+      qrefMobileDialBtn.addEventListener("click", () => openQrefMobilePopup("dial"));
+    }
+    if (qrefMobileTextBtn) {
+      qrefMobileTextBtn.addEventListener("click", () => openQrefMobilePopup("text"));
+    }
+    if (qrefPopupCloseIcon) {
+      qrefPopupCloseIcon.addEventListener("click", closeQrefMobilePopup);
+    }
+    if (qrefPopupDoneBtn) {
+      qrefPopupDoneBtn.addEventListener("click", closeQrefMobilePopup);
+    }
+    if (qrefPopupOverlay) {
+      qrefPopupOverlay.addEventListener("click", (e) => {
+        if (e.target === qrefPopupOverlay) closeQrefMobilePopup();
+      });
+    }
+    if (qrefTextInput) {
+      qrefTextInput.addEventListener("input", () => {
+        qrefTextQuery = qrefTextInput.value;
+        renderQcodesRefModal();
+      });
+    }
+    if (qrefTextClearBtn) {
+      qrefTextClearBtn.addEventListener("click", () => {
+        qrefTextQuery = "";
+        if (qrefTextInput) {
+          qrefTextInput.value = "";
+          qrefTextInput.focus();
+        }
+        renderQcodesRefModal();
+      });
+    }
+
+    if (dial2PrevBtn) dial2PrevBtn.addEventListener("click", () => stepDial2(-1));
+    if (dial2NextBtn) dial2NextBtn.addEventListener("click", () => stepDial2(1));
+    if (dial2PrevVal) dial2PrevVal.addEventListener("click", () => stepDial2(-1));
+    if (dial2NextVal) dial2NextVal.addEventListener("click", () => stepDial2(1));
+
+    if (dial3PrevBtn) dial3PrevBtn.addEventListener("click", () => stepDial3(-1));
+    if (dial3NextBtn) dial3NextBtn.addEventListener("click", () => stepDial3(1));
+    if (dial3PrevVal) dial3PrevVal.addEventListener("click", () => stepDial3(-1));
+    if (dial3NextVal) dial3NextVal.addEventListener("click", () => stepDial3(1));
+
+    if (dialDrum2) {
+      dialDrum2.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        stepDial2(e.deltaY > 0 ? 1 : -1);
+      }, { passive: false });
+    }
+    if (dialDrum3) {
+      dialDrum3.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        stepDial3(e.deltaY > 0 ? 1 : -1);
+      }, { passive: false });
+    }
+
+    if (dialResetBtn) {
+      dialResetBtn.addEventListener("click", () => {
+        qrefDial2Idx = 0;
+        qrefDial3Idx = 0;
+        renderQcodesRefModal();
+      });
+    }
+
+    if (qcodesModal) {
+      qcodesModal.addEventListener("click", (e) => {
+        if (e.target === qcodesModal) closeQcodesModal();
+      });
+    }
+
+    if (helpBtn) helpBtn.addEventListener("click", openHelpModal);
+    if (helpCloseBtn) helpCloseBtn.addEventListener("click", closeHelpModal);
+    if (helpCloseIcon) helpCloseIcon.addEventListener("click", closeHelpModal);
+    if (helpModal) {
+      helpModal.addEventListener("click", (e) => {
+        if (e.target === helpModal) closeHelpModal();
+      });
+    }
+
+    if (optionsBtn && optionsDropdown) {
+      optionsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = optionsDropdown.classList.toggle("open");
+        optionsBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (optionsMenu && !optionsMenu.contains(e.target)) {
+        closeOptionsMenu();
+      }
+    });
+
+    const ANSWER_KEY_MAP = {
+      a: 0, "1": 0,
+      b: 1, "2": 1,
+      c: 2, "3": 2,
+      d: 3, "4": 3
+    };
+
+    document.addEventListener("keydown", (e) => {
+      const qrefPopupOpen = qrefPopupOverlay && qrefPopupOverlay.classList.contains("mobile-open");
+      const qcodesOpen = qcodesModal && qcodesModal.classList.contains("open");
+      const helpOpen = helpModal && helpModal.classList.contains("open");
+
+      if (e.key === "Escape") {
+        if (qrefPopupOpen) {
+          closeQrefMobilePopup();
+        } else if (qcodesOpen) {
+          closeQcodesModal();
+        } else if (helpOpen) {
+          closeHelpModal();
+        } else {
+          closeOptionsMenu();
+        }
+        return;
+      }
+
+      if (qcodesOpen || helpOpen) return;
+      if (screenMode !== "quiz" || locked || !currentQuestion) return;
+      if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+      const idx = ANSWER_KEY_MAP[String(e.key).toLowerCase()];
+      if (idx !== undefined && idx < currentQuestion.optionItems.length) {
+        e.preventDefault();
+        handleAnswer(idx);
+      }
+    });
+
+    document.querySelectorAll("[data-dir]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        directionMode = btn.dataset.dir;
+        document.querySelectorAll("[data-dir]").forEach((b) => b.classList.toggle("active", b === btn));
+        if (screenMode === "quiz" && !locked) nextQuestion();
+      });
+    });
+
+    document.getElementById("pickerBtn").addEventListener("click", () => {
+      closeOptionsMenu();
+      renderPickerScreen();
+    });
+
+    document.getElementById("listModeToggle").addEventListener("click", () => {
+      closeOptionsMenu();
+      toggleListMode();
+    });
+
+    document.getElementById("resetScoresBtn").addEventListener("click", () => {
+      closeOptionsMenu();
+      resetAllScoresAndPools();
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      closeOptionsMenu();
+      showSummary();
+    });
+
+    document.getElementById("soundToggle").addEventListener("click", toggleSound);
+    document.getElementById("mobileSoundToggle").addEventListener("click", toggleSound);
+
+    loadPersistentStats();
+    syncListModeButton();
+    syncSoundButtons();
+    updateHeaderStats();
+    renderPickerScreen();
+
+    /* =========================================================================
+     * 7. ANDROID APP-INSTALLATIE (PWA ICOON, MANIFEST & BANNER)
+     * ========================================================================= */
+
+    /**
+     * Maakt het app-icoon en installatie-manifest klaar zodat Android-browsers
+     * de quiz als losse app op het startscherm kunnen aanbieden.
+     */
+    (function setupAndroidPwa() {
+      let deferredInstallPrompt = null;
+      const installBanner = document.getElementById("installBanner");
+      const installBtn = document.getElementById("installAppBtn");
+      const dismissBtn = document.getElementById("dismissInstallBtn");
+      const bannerIcon = document.getElementById("installBannerIcon");
+      const faviconLink = document.getElementById("faviconLink");
+      const appleIconLink = document.getElementById("appleIconLink");
+      const manifestLink = document.getElementById("manifestLink");
+
+      const svgMarkup = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+          <circle cx="256" cy="216" r="126" fill="none" stroke="#7dd3fc" stroke-width="14" opacity="0.35"/>
+          <circle cx="256" cy="216" r="82" fill="none" stroke="#38bdf8" stroke-width="14" opacity="0.65"/>
+          <circle cx="256" cy="216" r="24" fill="#facc15"/>
+          <path d="M256 238 L194 402 M256 238 L318 402 M214 344 L302 344" stroke="#f8fafc" stroke-width="18" stroke-linecap="round"/>
+          <text x="256" y="458" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="900" font-size="68" fill="#ffffff" letter-spacing="4">Q-CODE</text>
+        </svg>
+      `.trim();
+
+      const svgBlob = new Blob([svgMarkup], { type: "image/svg+xml" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+      if (faviconLink) faviconLink.href = svgUrl;
+      if (appleIconLink) appleIconLink.href = svgUrl;
+      if (bannerIcon) bannerIcon.src = svgUrl;
+
+      /**
+       * Zet het ingebouwde SVG-icoon om naar een PNG-afbeelding in het gevraagde formaat.
+       * @param {number} size - Breedte en hoogte in pixels (bijv. 192 of 512).
+       * @returns {Promise<string>} Tijdelijke URL naar de gegenereerde PNG-afbeelding.
+       */
+      const buildPngIconUrl = (size) => new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, size, size);
+            canvas.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : svgUrl), "image/png");
+          } catch (_) { resolve(svgUrl); }
+        };
+        img.onerror = () => resolve(svgUrl);
+        img.src = svgUrl;
+      });
+
+      Promise.all([buildPngIconUrl(192), buildPngIconUrl(512)]).then(([icon192, icon512]) => {
+        const manifest = {
+          name: "Amateurradio Q-codes Quiz",
+          short_name: "Q-Codes Quiz",
+          start_url: "./",
+          display: "standalone",
+          orientation: "portrait-primary",
+          background_color: "#0f172a",
+          theme_color: "#0f172a",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+      });
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        if (installBanner) installBanner.classList.add("show");
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice.catch(() => {});
+          deferredInstallPrompt = null;
+          if (installBanner) installBanner.classList.remove("show");
+        });
+      }
+
+      if (dismissBtn) {
+        dismissBtn.addEventListener("click", () => { if (installBanner) installBanner.classList.remove("show"); });
+      }
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        if (installBanner) installBanner.classList.remove("show");
+      });
+    })();
+  </script>
+</body>
+</html>
