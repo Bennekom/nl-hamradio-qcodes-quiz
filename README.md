@@ -35,6 +35,9 @@ Voor gebruik op een desktop kan worden volstaan met de html bestand lokaal te ge
 
 Er is ook een .APK bestand. Deze kun je op een smartphone of tablet plaatsen. Bij gebruik op een smartphone zal de layout als eenmaal de quiz is opgestart worden aangepast. Dit is gedaan omdat een smartphone een kleinere resolutie heeft in vergelijking tot een desktop. Zo is ervoor gezorgt dat alles zichtbaar is op het scherm.
 
+> [!TIP]
+> [Download](https://github.com/Bennekom/nl-hamradio-qcodes-quiz/releases)
+
 ## Installatie instructie voor Desktop
 Er is geen installatie nodig. Download het HTML bestand. Dubbelklik of open het bestand in een willekeurige webbrowser. Dat is alles :grin:
 
