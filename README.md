@@ -33,7 +33,9 @@ Dit zorgt ervoor dat er bij de beperkte vragenbank, wat 17 unieke Q-Codes heeft 
 ## Downloads
 Voor gebruik op een desktop kan worden volstaan met de html bestand lokaal te gebruiken. Hiervoor dien je eerst het bestand te downloaden. Waarna je volledig offline kunt oefenen met de Q-Codes.
 
-Er is ook een .APK bestand. Deze kun je op een smartphone of tablet plaatsen. Bij gebruik op een smartphone zal de layout als eenmaal de quiz is opgestart worden aangepast. Dit is gedaan omdat een smartphone een kleinere resolutie heeft in vergelijking tot een desktop. Zo is ervoor gezorgt dat alles zichtbaar is op het scherm.
+Er is ook een .APK bestand. Deze kun je op een smartphone of tablet plaatsen. 
+> [!IMPORTANT]
+> Bij gebruik op een smartphone zal de layout als eenmaal de quiz is opgestart worden aangepast. Dit is gedaan omdat een smartphone een kleinere resolutie heeft in vergelijking tot een desktop. Zo is ervoor gezorgt dat alles zichtbaar is op het scherm.
 
 > [!TIP]
 > [Direct link naar Downloads](https://github.com/Bennekom/nl-hamradio-qcodes-quiz/releases)
