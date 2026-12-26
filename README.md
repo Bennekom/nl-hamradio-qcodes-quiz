@@ -26,7 +26,7 @@ Het is onderverdeeld in twee vragenbanken.
 ## Beschrijving
 ### Beperkte vragenbank
 Binnen de **beperkte** vragenlijst zijn de meest gebruikte Q-codes opgenomen. Dit is ook dezelfde lijst Q-Codes die ook in het Nederlandse examen voor de HAM licenties Novice en Full worden gebruikt.
-Om te voorkomen dat letterlijk dezelfde vragen krijgt zijn er voor hetzelfde onderwerp maar liefst 250 verschillende unieke vragen in de vragenbank. Dit zorgt ervoor dat er bij de beperkte vragenbank, wat 17 unieke Q-Codes heeft, heeft 4250 vragenstellingen. 
+Om te voorkomen dat letterlijk dezelfde vragen krijgt zijn er voor hetzelfde onderwerp maar liefst 250 verschillende unieke vragen in de vragenbank. Dit zorgt ervoor dat er bij de beperkte vragenbank, wat 17 unieke Q-Codes heeft, zijn er 4250 vragenstellingen 
 
 ### Uitgebreide vragenbank
 Als je verdere gebruikte Q-codes wilt leren, kun je de uitgebreide vragenset gebruiken.
