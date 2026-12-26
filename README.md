@@ -3,7 +3,7 @@ Nederlandse oefen quiz die gebruikt kan worden om de Q-Codes van HAM Radio te le
 
 Het is onderverdeeld in twee vragenbanken. 
 > [!TIP]
-> De beperkte lijst, die voldoende is voor het Nederlandse zendamateur Novice en Full examen.
+> De beperkte lijst, die voldoende is voor het Nederlandse zendamateur examen
 > * [Radiozendamateur Novice (RZAM-N)](https://www.cbr.nl/nl/recreatievaart-en-privevliegers/radiozendamateur/novice.htm)
 > * [Radiozendamateur Full   (RZAM-F)](https://www.cbr.nl/nl/recreatievaart-en-privevliegers/radiozendamateur/full.htm)
 
