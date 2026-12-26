@@ -32,7 +32,11 @@ Om te voorkomen dat letterlijk dezelfde vragen krijgt zijn er voor hetzelfde ond
 Als je verdere gebruikte Q-codes wilt leren, kun je de uitgebreide vragenset gebruiken.
 Wanneer via het menu de vragenbank op **uitgebreid** wordt omgezet, zijn er 11750 unieke vragen, dit voor in totaal 47 Q-Codes
 
+Zolang je zelf niet actief de scores terug op NULL zet kun je blijven doorgaan. Er wordt om dit bij te houden op het gebruikte apparaat een bestand aangemaakt om keuzes en scores in bij te houden
+
 ## Quiz game play
+Eindeloos doorgaan met de vragen uit de gekozen vragenbank. Er is de mogelijkheid om tussendoor geselecteerde Q-Codes aan te passen. Dit om gerichter te kunnen leren.
+Tevens is het mogelijk om tussendoor de statestieken in te zien, waarna je kunt kiezen om verder gaan. Dan wel verder te richten op de Q-Codes waar je mogelijk nog wat moeite mee heb
 ![Quiz](screenshots/shot4.png)
 
 ## Downloads
