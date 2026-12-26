@@ -32,6 +32,7 @@ Om te voorkomen dat letterlijk dezelfde vragen krijgt zijn er voor hetzelfde ond
 Als je verdere gebruikte Q-codes wilt leren, kun je de uitgebreide vragenset gebruiken.
 Wanneer via het menu de vragenbank op **uitgebreid** wordt omgezet, zijn er 11750 unieke vragen, dit voor in totaal 47 Q-Codes
 
+### Lokaal geheugen van instellingen en scores
 Zolang je zelf niet actief de scores terug op NULL zet kun je blijven doorgaan. Er wordt om dit bij te houden op het gebruikte apparaat een bestand aangemaakt om keuzes en scores in bij te houden
 
 ## Quiz game play
