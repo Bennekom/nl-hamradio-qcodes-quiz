@@ -53,6 +53,6 @@ Dit is een zelfgemaakte APP. Welke niet te vinden is in de Google Play Store. Na
 Hierna kan de APP geïnstalleerd worden
 
 ### Andriod instelling
-* stap 1: Ga naar je instellingen van Andriod
-* stap 2: Ga naar "security and privacy"
-* stap 3: Disable "Auto Blocker"   <== Deze wordt automatisch na 30 sec weer op Enable gezet
+* stap 1: Ga naar je **instellingen** van Andriod
+* stap 2: Ga naar "**security and privacy**"
+* stap 3: **Disable** "Auto Blocker"   <== Deze wordt automatisch na 30 sec weer op Enable gezet
