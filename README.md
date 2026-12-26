@@ -26,7 +26,7 @@ Als je verdere gebruikte Q-codes wilt leren, kun je de uitgebreide vragenset geb
 
 Om te voorkomen dat letterlijk dezelfde vragen krijgt zijn er voor hetzelfde onderwerp maar liefst 250 verschillende unieke vragen in de vragenbank. 
 Dit zorgt ervoor dat er bij de beperkte vragenbank, wat 17 unieke Q-Codes heeft, heeft 4250 vragenstellingen. 
-Wanneer via het menu de vragenbank op **uitgebreid** wordt omgezet, zijn er 11750 unieke vragen, dit tegen in totaal 47 Q-Codes.
+Wanneer via het menu de vragenbank op **uitgebreid** wordt omgezet, zijn er 11750 unieke vragen, dit voor in totaal 47 Q-Codes
 
 ## Quiz game play
 ![Quiz](screenshots/shot4.png)
