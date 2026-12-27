@@ -11,6 +11,14 @@ Het is onderverdeeld in twee vragenbanken.
 > [!NOTE]
 > De uitgebreide lijst bevat aanvullende Q-codes die soms ook worden gebruikt
 
+## Wat kan de quiz?
+- Oefenen met een beperkte lijst (17 Q-codes) of een uitgebreide lijst (47 Q-codes).
+- Zelf kiezen welke Q-codes u oefent.
+- Vier antwoorden per vraag, met hint.
+- Resultaten per Q-code in kleuren.
+- Q-codes opzoeken op code en op tekst.
+- Bediening met muis, aanraakscherm of toetsenbord.
+
 
 ## Startscherm in de uitgebreide vragenlijst 
 ![Startscherm](screenshots/shot1.png)
@@ -63,3 +71,32 @@ Hierna kan de APP geïnstalleerd worden
 * stap 1: Ga naar je **instellingen** van Andriod
 * stap 2: Ga naar "**security and privacy**"
 * stap 3: **Disable** "Auto Blocker"   <== Deze wordt automatisch na 30 sec weer op Enable gezet
+
+
+
+
+
+## Zo start u
+1. Download het HTML-bestand.
+2. Open het bestand in een browser, bijvoorbeeld Chrome, Edge of Firefox.
+3. Kies uw Q-codes en klik op "Start quiz".
+
+Druk op **U** voor de uitleg.
+
+## Privacy
+Uw scores blijven in uw eigen browser. De quiz verstuurt geen scores.
+Het lettertype van de preloader komt van Google Fonts. Daarvoor maakt uw browser verbinding met Google.
+
+## Problemen of ideeën?
+Meld ze via "Issues" op deze pagina.
+
+## Maker
+Patrick van Bennekom
+
+## Dankwoord
+De animatie van de preloader is geïnspireerd op een voorbeeld van freefrontend.com.
+De uitvoering in CSS is aangepast.
+
+## Licentie
+GNU General Public License v3.0 (GPL-3.0). Zie het bestand `LICENSE`.
+De software wordt geleverd zonder garantie.
